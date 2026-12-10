@@ -2,198 +2,19 @@
   {
     "location": {
       "filePath": "main.bal",
-      "startLine": 23,
-      "endLine": 23,
-      "startColumn": 0,
-      "endColumn": 6,
-      "startOffset": 828,
-      "length": 6
-    },
-    "rule": {
-      "id": "ballerina:3",
-      "numericId": 3,
-      "description": "Non isolated public function",
-      "ruleKind": "CODE_SMELL"
-    },
-    "source": "BUILT_IN",
-    "fileName": "rule2/main.bal",
-    "filePath": "module-ballerina-io/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule2/main.bal"
-  },
-  {
-    "location": {
-      "filePath": "main.bal",
-      "startLine": 28,
-      "endLine": 28,
-      "startColumn": 0,
-      "endColumn": 6,
-      "startOffset": 942,
-      "length": 6
-    },
-    "rule": {
-      "id": "ballerina:3",
-      "numericId": 3,
-      "description": "Non isolated public function",
-      "ruleKind": "CODE_SMELL"
-    },
-    "source": "BUILT_IN",
-    "fileName": "rule2/main.bal",
-    "filePath": "module-ballerina-io/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule2/main.bal"
-  },
-  {
-    "location": {
-      "filePath": "main.bal",
-      "startLine": 33,
-      "endLine": 33,
-      "startColumn": 0,
-      "endColumn": 6,
-      "startOffset": 1084,
-      "length": 6
-    },
-    "rule": {
-      "id": "ballerina:3",
-      "numericId": 3,
-      "description": "Non isolated public function",
-      "ruleKind": "CODE_SMELL"
-    },
-    "source": "BUILT_IN",
-    "fileName": "rule2/main.bal",
-    "filePath": "module-ballerina-io/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule2/main.bal"
-  },
-  {
-    "location": {
-      "filePath": "main.bal",
-      "startLine": 38,
-      "endLine": 38,
-      "startColumn": 0,
-      "endColumn": 6,
-      "startOffset": 1205,
-      "length": 6
-    },
-    "rule": {
-      "id": "ballerina:3",
-      "numericId": 3,
-      "description": "Non isolated public function",
-      "ruleKind": "CODE_SMELL"
-    },
-    "source": "BUILT_IN",
-    "fileName": "rule2/main.bal",
-    "filePath": "module-ballerina-io/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule2/main.bal"
-  },
-  {
-    "location": {
-      "filePath": "main.bal",
-      "startLine": 44,
-      "endLine": 44,
-      "startColumn": 0,
-      "endColumn": 6,
-      "startOffset": 1345,
-      "length": 6
-    },
-    "rule": {
-      "id": "ballerina:3",
-      "numericId": 3,
-      "description": "Non isolated public function",
-      "ruleKind": "CODE_SMELL"
-    },
-    "source": "BUILT_IN",
-    "fileName": "rule2/main.bal",
-    "filePath": "module-ballerina-io/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule2/main.bal"
-  },
-  {
-    "location": {
-      "filePath": "main.bal",
-      "startLine": 50,
-      "endLine": 50,
-      "startColumn": 0,
-      "endColumn": 6,
-      "startOffset": 1582,
-      "length": 6
-    },
-    "rule": {
-      "id": "ballerina:3",
-      "numericId": 3,
-      "description": "Non isolated public function",
-      "ruleKind": "CODE_SMELL"
-    },
-    "source": "BUILT_IN",
-    "fileName": "rule2/main.bal",
-    "filePath": "module-ballerina-io/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule2/main.bal"
-  },
-  {
-    "location": {
-      "filePath": "main.bal",
-      "startLine": 55,
-      "endLine": 55,
-      "startColumn": 0,
-      "endColumn": 6,
-      "startOffset": 1689,
-      "length": 6
-    },
-    "rule": {
-      "id": "ballerina:3",
-      "numericId": 3,
-      "description": "Non isolated public function",
-      "ruleKind": "CODE_SMELL"
-    },
-    "source": "BUILT_IN",
-    "fileName": "rule2/main.bal",
-    "filePath": "module-ballerina-io/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule2/main.bal"
-  },
-  {
-    "location": {
-      "filePath": "main.bal",
-      "startLine": 60,
-      "endLine": 60,
-      "startColumn": 0,
-      "endColumn": 6,
-      "startOffset": 1861,
-      "length": 6
-    },
-    "rule": {
-      "id": "ballerina:3",
-      "numericId": 3,
-      "description": "Non isolated public function",
-      "ruleKind": "CODE_SMELL"
-    },
-    "source": "BUILT_IN",
-    "fileName": "rule2/main.bal",
-    "filePath": "module-ballerina-io/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule2/main.bal"
-  },
-  {
-    "location": {
-      "filePath": "main.bal",
-      "startLine": 65,
-      "endLine": 65,
-      "startColumn": 0,
-      "endColumn": 6,
-      "startOffset": 2035,
-      "length": 6
-    },
-    "rule": {
-      "id": "ballerina:3",
-      "numericId": 3,
-      "description": "Non isolated public function",
-      "ruleKind": "CODE_SMELL"
-    },
-    "source": "BUILT_IN",
-    "fileName": "rule2/main.bal",
-    "filePath": "module-ballerina-io/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule2/main.bal"
-  },
-  {
-    "location": {
-      "filePath": "main.bal",
       "startLine": 24,
       "endLine": 24,
-      "startColumn": 15,
-      "endColumn": 25,
-      "startOffset": 875,
-      "length": 10
+      "startColumn": 1,
+      "endColumn": 7,
+      "startOffset": 828,
+      "length": 6,
+      "snippet": "public"
     },
     "rule": {
-      "id": "ballerina/io:2",
-      "numericId": 2,
-      "description": "Configurable variables should not be printed to the console",
-      "ruleKind": "VULNERABILITY"
+      "id": "ballerina:3",
+      "numericId": 3,
+      "description": "Non isolated public function",
+      "ruleKind": "CODE_SMELL"
     },
     "source": "BUILT_IN",
     "fileName": "rule2/main.bal",
@@ -204,16 +25,17 @@
       "filePath": "main.bal",
       "startLine": 29,
       "endLine": 29,
-      "startColumn": 47,
-      "endColumn": 55,
-      "startOffset": 1031,
-      "length": 8
+      "startColumn": 1,
+      "endColumn": 7,
+      "startOffset": 942,
+      "length": 6,
+      "snippet": "public"
     },
     "rule": {
-      "id": "ballerina/io:2",
-      "numericId": 2,
-      "description": "Configurable variables should not be printed to the console",
-      "ruleKind": "VULNERABILITY"
+      "id": "ballerina:3",
+      "numericId": 3,
+      "description": "Non isolated public function",
+      "ruleKind": "CODE_SMELL"
     },
     "source": "BUILT_IN",
     "fileName": "rule2/main.bal",
@@ -224,16 +46,59 @@
       "filePath": "main.bal",
       "startLine": 34,
       "endLine": 34,
-      "startColumn": 13,
-      "endColumn": 23,
-      "startOffset": 1143,
-      "length": 10
+      "startColumn": 1,
+      "endColumn": 7,
+      "startOffset": 1084,
+      "length": 6,
+      "snippet": "public"
     },
     "rule": {
-      "id": "ballerina/io:2",
-      "numericId": 2,
-      "description": "Configurable variables should not be printed to the console",
-      "ruleKind": "VULNERABILITY"
+      "id": "ballerina:3",
+      "numericId": 3,
+      "description": "Non isolated public function",
+      "ruleKind": "CODE_SMELL"
+    },
+    "source": "BUILT_IN",
+    "fileName": "rule2/main.bal",
+    "filePath": "module-ballerina-io/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule2/main.bal"
+  },
+  {
+    "location": {
+      "filePath": "main.bal",
+      "startLine": 39,
+      "endLine": 39,
+      "startColumn": 1,
+      "endColumn": 7,
+      "startOffset": 1205,
+      "length": 6,
+      "snippet": "public"
+    },
+    "rule": {
+      "id": "ballerina:3",
+      "numericId": 3,
+      "description": "Non isolated public function",
+      "ruleKind": "CODE_SMELL"
+    },
+    "source": "BUILT_IN",
+    "fileName": "rule2/main.bal",
+    "filePath": "module-ballerina-io/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule2/main.bal"
+  },
+  {
+    "location": {
+      "filePath": "main.bal",
+      "startLine": 45,
+      "endLine": 45,
+      "startColumn": 1,
+      "endColumn": 7,
+      "startOffset": 1345,
+      "length": 6,
+      "snippet": "public"
+    },
+    "rule": {
+      "id": "ballerina:3",
+      "numericId": 3,
+      "description": "Non isolated public function",
+      "ruleKind": "CODE_SMELL"
     },
     "source": "BUILT_IN",
     "fileName": "rule2/main.bal",
@@ -244,16 +109,17 @@
       "filePath": "main.bal",
       "startLine": 51,
       "endLine": 51,
-      "startColumn": 15,
-      "endColumn": 25,
-      "startOffset": 1633,
-      "length": 10
+      "startColumn": 1,
+      "endColumn": 7,
+      "startOffset": 1582,
+      "length": 6,
+      "snippet": "public"
     },
     "rule": {
-      "id": "ballerina/io:2",
-      "numericId": 2,
-      "description": "Configurable variables should not be printed to the console",
-      "ruleKind": "VULNERABILITY"
+      "id": "ballerina:3",
+      "numericId": 3,
+      "description": "Non isolated public function",
+      "ruleKind": "CODE_SMELL"
     },
     "source": "BUILT_IN",
     "fileName": "rule2/main.bal",
@@ -264,16 +130,38 @@
       "filePath": "main.bal",
       "startLine": 56,
       "endLine": 56,
-      "startColumn": 43,
-      "endColumn": 51,
-      "startOffset": 1776,
-      "length": 8
+      "startColumn": 1,
+      "endColumn": 7,
+      "startOffset": 1689,
+      "length": 6,
+      "snippet": "public"
     },
     "rule": {
-      "id": "ballerina/io:2",
-      "numericId": 2,
-      "description": "Configurable variables should not be printed to the console",
-      "ruleKind": "VULNERABILITY"
+      "id": "ballerina:3",
+      "numericId": 3,
+      "description": "Non isolated public function",
+      "ruleKind": "CODE_SMELL"
+    },
+    "source": "BUILT_IN",
+    "fileName": "rule2/main.bal",
+    "filePath": "module-ballerina-io/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule2/main.bal"
+  },
+  {
+    "location": {
+      "filePath": "main.bal",
+      "startLine": 61,
+      "endLine": 61,
+      "startColumn": 1,
+      "endColumn": 7,
+      "startOffset": 1861,
+      "length": 6,
+      "snippet": "public"
+    },
+    "rule": {
+      "id": "ballerina:3",
+      "numericId": 3,
+      "description": "Non isolated public function",
+      "ruleKind": "CODE_SMELL"
     },
     "source": "BUILT_IN",
     "fileName": "rule2/main.bal",
@@ -284,15 +172,142 @@
       "filePath": "main.bal",
       "startLine": 66,
       "endLine": 66,
-      "startColumn": 42,
-      "endColumn": 50,
-      "startOffset": 2131,
-      "length": 8
+      "startColumn": 1,
+      "endColumn": 7,
+      "startOffset": 2035,
+      "length": 6,
+      "snippet": "public"
+    },
+    "rule": {
+      "id": "ballerina:3",
+      "numericId": 3,
+      "description": "Non isolated public function",
+      "ruleKind": "CODE_SMELL"
+    },
+    "source": "BUILT_IN",
+    "fileName": "rule2/main.bal",
+    "filePath": "module-ballerina-io/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule2/main.bal"
+  },
+  {
+    "location": {
+      "filePath": "main.bal",
+      "startLine": 25,
+      "endLine": 25,
+      "startColumn": 16,
+      "endColumn": 26,
+      "startOffset": 875,
+      "length": 10,
+      "snippet": "dbPassword"
     },
     "rule": {
       "id": "ballerina/io:2",
       "numericId": 2,
-      "description": "Configurable variables should not be printed to the console",
+      "description": "A configurable variable is printed to standard output.",
+      "ruleKind": "VULNERABILITY"
+    },
+    "source": "BUILT_IN",
+    "fileName": "rule2/main.bal",
+    "filePath": "module-ballerina-io/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule2/main.bal"
+  },
+  {
+    "location": {
+      "filePath": "main.bal",
+      "startLine": 30,
+      "endLine": 30,
+      "startColumn": 48,
+      "endColumn": 56,
+      "startOffset": 1031,
+      "length": 8,
+      "snippet": "apiToken"
+    },
+    "rule": {
+      "id": "ballerina/io:2",
+      "numericId": 2,
+      "description": "A configurable variable is printed to standard output.",
+      "ruleKind": "VULNERABILITY"
+    },
+    "source": "BUILT_IN",
+    "fileName": "rule2/main.bal",
+    "filePath": "module-ballerina-io/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule2/main.bal"
+  },
+  {
+    "location": {
+      "filePath": "main.bal",
+      "startLine": 35,
+      "endLine": 35,
+      "startColumn": 14,
+      "endColumn": 24,
+      "startOffset": 1143,
+      "length": 10,
+      "snippet": "dbPassword"
+    },
+    "rule": {
+      "id": "ballerina/io:2",
+      "numericId": 2,
+      "description": "A configurable variable is printed to standard output.",
+      "ruleKind": "VULNERABILITY"
+    },
+    "source": "BUILT_IN",
+    "fileName": "rule2/main.bal",
+    "filePath": "module-ballerina-io/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule2/main.bal"
+  },
+  {
+    "location": {
+      "filePath": "main.bal",
+      "startLine": 52,
+      "endLine": 52,
+      "startColumn": 16,
+      "endColumn": 26,
+      "startOffset": 1633,
+      "length": 10,
+      "snippet": "retryCount"
+    },
+    "rule": {
+      "id": "ballerina/io:2",
+      "numericId": 2,
+      "description": "A configurable variable is printed to standard output.",
+      "ruleKind": "VULNERABILITY"
+    },
+    "source": "BUILT_IN",
+    "fileName": "rule2/main.bal",
+    "filePath": "module-ballerina-io/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule2/main.bal"
+  },
+  {
+    "location": {
+      "filePath": "main.bal",
+      "startLine": 57,
+      "endLine": 57,
+      "startColumn": 44,
+      "endColumn": 52,
+      "startOffset": 1776,
+      "length": 8,
+      "snippet": "apiToken"
+    },
+    "rule": {
+      "id": "ballerina/io:2",
+      "numericId": 2,
+      "description": "A configurable variable is printed to standard output.",
+      "ruleKind": "VULNERABILITY"
+    },
+    "source": "BUILT_IN",
+    "fileName": "rule2/main.bal",
+    "filePath": "module-ballerina-io/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule2/main.bal"
+  },
+  {
+    "location": {
+      "filePath": "main.bal",
+      "startLine": 67,
+      "endLine": 67,
+      "startColumn": 43,
+      "endColumn": 51,
+      "startOffset": 2131,
+      "length": 8,
+      "snippet": "apiToken"
+    },
+    "rule": {
+      "id": "ballerina/io:2",
+      "numericId": 2,
+      "description": "A configurable variable is printed to standard output.",
       "ruleKind": "VULNERABILITY"
     },
     "source": "BUILT_IN",

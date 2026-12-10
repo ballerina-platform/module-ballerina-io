@@ -65,15 +65,18 @@ public class StaticCodeAnalyzerTest {
             JsonObject ruleNode = findRuleById(rulesArray, rule.getId());
             Assert.assertNotNull(ruleNode, "Rule with id " + rule.getId() + " not found in rules.json");
             Assert.assertEquals(ruleNode.get("kind").getAsString(), rule.getRule().kind().toString());
-            Assert.assertEquals(ruleNode.get("description").getAsString(), rule.getRule().description());
+            Assert.assertEquals(ruleNode.get("name").getAsString(), rule.getRule().description());
             validateEnrichedRuleMetadata(ruleNode);
         }
     }
 
     private void validateEnrichedRuleMetadata(JsonObject ruleNode) {
-        assertNonBlankText(ruleNode, "name");
+        assertNonBlankText(ruleNode, "description");
         assertNonBlankText(ruleNode, "severity");
         assertNonBlankText(ruleNode, "fullDescription");
+        assertNonBlankText(ruleNode, "message");
+        assertNonBlankText(ruleNode, "hint");
+        assertNonBlankText(ruleNode, "remediationEffort");
 
         JsonElement tags = ruleNode.get("tags");
         Assert.assertTrue(tags != null && tags.isJsonArray() && tags.getAsJsonArray().size() > 0,
@@ -103,17 +106,19 @@ public class StaticCodeAnalyzerTest {
 
     @Test
     public void testStaticCodeRulesWithAPI() throws IOException {
+        JsonArray rulesArray = new JsonParser().parse(Files.readString(JSON_RULES_FILE_PATH)).getAsJsonArray();
         ByteArrayOutputStream console = new ByteArrayOutputStream();
         PrintStream printStream = new PrintStream(console, true, UTF_8);
         for (IORule rule : IORule.values()) {
             String targetPackageName = "rule" + rule.getId();
             Path targetPackagePath = RESOURCE_PACKAGES_DIRECTORY.resolve(targetPackageName);
+            lockDependencies(targetPackagePath);
             Project project = BuildProject.load(getEnvironmentBuilder(), targetPackagePath);
             TestOptions options = TestOptions.builder(project).setOutputStream(printStream).build();
             TestRunner testRunner = new TestRunner(options);
             testRunner.performScan();
 
-            validateRules(testRunner.getRules());
+            validateRules(testRunner.getRules(), rulesArray);
             validateIssues(rule, testRunner.getIssues());
             validateOutput(console, targetPackageName);
 
@@ -121,10 +126,10 @@ public class StaticCodeAnalyzerTest {
         }
     }
 
-    private void validateRules(List<Rule> rules) {
+    private void validateRules(List<Rule> rules, JsonArray rulesArray) {
         for (IORule rule : IORule.values()) {
-            Assertions.assertRule(rules, "ballerina/io:" + rule.getId(), rule.getRule().description(),
-                    RuleKind.VULNERABILITY);
+            String description = findRuleById(rulesArray, rule.getId()).get("description").getAsString();
+            Assertions.assertRule(rules, "ballerina/io:" + rule.getId(), description, RuleKind.VULNERABILITY);
         }
     }
 
@@ -166,6 +171,13 @@ public class StaticCodeAnalyzerTest {
         String jsonOutput = extractJson(console.toString(UTF_8));
         String expectedOutput = Files.readString(EXPECTED_OUTPUT_DIRECTORY.resolve(targetPackageName + ".json"));
         assertJsonEqual(jsonOutput, expectedOutput);
+    }
+
+    // The scan refuses a package whose dependencies are not locked, so lock them against the io version under test
+    private static void lockDependencies(Path packagePath) {
+        BuildProject project = BuildProject.load(getEnvironmentBuilder(), packagePath);
+        project.currentPackage().getCompilation();
+        project.save();
     }
 
     private static ProjectEnvironmentBuilder getEnvironmentBuilder() {
