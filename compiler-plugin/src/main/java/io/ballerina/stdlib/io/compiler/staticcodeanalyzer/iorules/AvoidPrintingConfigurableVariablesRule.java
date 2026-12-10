@@ -83,7 +83,8 @@ public class AvoidPrintingConfigurableVariablesRule implements IoFunctionRule {
 
     private void reportIfConfigurable(IoFunctionContext context, ExpressionNode expression) {
         if (context.isConfigurable(expression)) {
-            context.reportIssue(expression.location(), getRuleId());
+            context.reportIssue(expression.location(), getRuleId(),
+                    "Configurable variable `" + expression.toSourceCode().strip() + "` is printed to the console.");
         }
     }
 

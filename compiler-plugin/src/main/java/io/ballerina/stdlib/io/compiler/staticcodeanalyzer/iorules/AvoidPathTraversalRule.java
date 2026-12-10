@@ -50,7 +50,8 @@ public class AvoidPathTraversalRule implements IoFunctionRule {
     @Override
     public void analyze(IoFunctionContext context) {
         if (!isSafePath(context)) {
-            context.reportIssue(context.getFunctionLocation(), getRuleId());
+            context.reportIssue(context.getFunctionLocation(), getRuleId(),
+                    "The path passed to `" + context.getQualifiedFunctionName() + "` is built from user input.");
         }
     }
 

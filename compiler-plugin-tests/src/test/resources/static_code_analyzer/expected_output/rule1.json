@@ -2,61 +2,132 @@
   {
     "location": {
       "filePath": "main.bal",
-      "startLine": 30,
-      "endLine": 30,
-      "startColumn": 0,
-      "endColumn": 6,
+      "startLine": 24,
+      "endLine": 24,
+      "startColumn": 32,
+      "endColumn": 59,
+      "startOffset": 894,
+      "length": 27,
+      "snippet": "io:fileReadString(filePath)"
+    },
+    "rule": {
+      "id": "ballerina/io:1",
+      "numericId": 1,
+      "name": "I/O function calls should not be vulnerable to path injection attacks",
+      "description": "A path passed to an I/O operation is built from user input.",
+      "details": "When user input is used in a path passed to an I/O read or write, an attacker can supply traversal sequences such as `../` to reach files outside the intended location.",
+      "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-io-1",
+      "severity": "HIGH",
+      "tags": [
+        "io",
+        "injection"
+      ],
+      "standards": {
+        "cwe": [
+          22
+        ],
+        "owasp": [
+          {
+            "year": 2025,
+            "categories": [
+              1
+            ]
+          }
+        ]
+      },
+      "remediationEffort": "MEDIUM",
+      "ruleKind": "VULNERABILITY"
+    },
+    "source": "BUILT_IN",
+    "fileName": "rule1/main.bal",
+    "filePath": "module-ballerina-io/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule1/main.bal",
+    "message": "The path passed to `io:fileReadString` is built from user input. Map the user input to a fixed set of files, or resolve the path and check that it stays within the intended directory.",
+    "partialFingerprints": {
+      "ballerinaScanHash/v1": "5b7fad2f5e89aa288544d6486c97829d:1"
+    }
+  },
+  {
+    "location": {
+      "filePath": "main.bal",
+      "startLine": 31,
+      "endLine": 31,
+      "startColumn": 1,
+      "endColumn": 7,
       "startOffset": 1093,
-      "length": 6
+      "length": 6,
+      "snippet": "public"
     },
     "rule": {
       "id": "ballerina:3",
       "numericId": 3,
-      "description": "Non isolated public function",
+      "name": "Public functions should be \"isolated\"",
+      "description": "A public function is not marked `isolated`.",
+      "details": "A public function that is not `isolated` cannot be called from isolated code or from concurrently running workers, because the compiler cannot prove that it is free of data races. This limits how callers can reuse it in concurrent code.",
+      "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-3",
+      "severity": "LOW",
+      "tags": [
+        "concurrency"
+      ],
+      "exceptions": [
+        "A `main` function is not reported, as it is the program's entry point, not an API that other code calls.",
+        "Constructs in test sources are not reported, as they are not part of the public API of the package."
+      ],
+      "remediationEffort": "MEDIUM",
       "ruleKind": "CODE_SMELL"
     },
     "source": "BUILT_IN",
     "fileName": "rule1/main.bal",
-    "filePath": "module-ballerina-io/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule1/main.bal"
+    "filePath": "module-ballerina-io/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule1/main.bal",
+    "message": "Public function `writeUserFile` is not `isolated`. Mark function `writeUserFile` as `isolated`, and fix the calls and mutable state accesses that the compiler then reports.",
+    "partialFingerprints": {
+      "ballerinaScanHash/v1": "6a755855a71f7d65797fa11960f2a0c0:1"
+    }
   },
   {
     "location": {
       "filePath": "main.bal",
-      "startLine": 23,
-      "endLine": 23,
-      "startColumn": 31,
-      "endColumn": 58,
-      "startOffset": 894,
-      "length": 27
-    },
-    "rule": {
-      "id": "ballerina/io:1",
-      "numericId": 1,
-      "description": "I/O function calls should not be vulnerable to path injection attacks",
-      "ruleKind": "VULNERABILITY"
-    },
-    "source": "BUILT_IN",
-    "fileName": "rule1/main.bal",
-    "filePath": "module-ballerina-io/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule1/main.bal"
-  },
-  {
-    "location": {
-      "filePath": "main.bal",
-      "startLine": 32,
-      "endLine": 32,
-      "startColumn": 10,
-      "endColumn": 59,
+      "startLine": 33,
+      "endLine": 33,
+      "startColumn": 11,
+      "endColumn": 60,
       "startOffset": 1197,
-      "length": 49
+      "length": 49,
+      "snippet": "io:fileWriteString(content = \"data\", path = path)"
     },
     "rule": {
       "id": "ballerina/io:1",
       "numericId": 1,
-      "description": "I/O function calls should not be vulnerable to path injection attacks",
+      "name": "I/O function calls should not be vulnerable to path injection attacks",
+      "description": "A path passed to an I/O operation is built from user input.",
+      "details": "When user input is used in a path passed to an I/O read or write, an attacker can supply traversal sequences such as `../` to reach files outside the intended location.",
+      "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-io-1",
+      "severity": "HIGH",
+      "tags": [
+        "io",
+        "injection"
+      ],
+      "standards": {
+        "cwe": [
+          22
+        ],
+        "owasp": [
+          {
+            "year": 2025,
+            "categories": [
+              1
+            ]
+          }
+        ]
+      },
+      "remediationEffort": "MEDIUM",
       "ruleKind": "VULNERABILITY"
     },
     "source": "BUILT_IN",
     "fileName": "rule1/main.bal",
-    "filePath": "module-ballerina-io/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule1/main.bal"
+    "filePath": "module-ballerina-io/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule1/main.bal",
+    "message": "The path passed to `io:fileWriteString` is built from user input. Map the user input to a fixed set of files, or resolve the path and check that it stays within the intended directory.",
+    "partialFingerprints": {
+      "ballerinaScanHash/v1": "992d057c3fad10bb4b64a22a20e5f0b9:1"
+    }
   }
 ]

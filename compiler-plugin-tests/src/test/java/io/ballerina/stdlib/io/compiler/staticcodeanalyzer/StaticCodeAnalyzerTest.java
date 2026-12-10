@@ -59,7 +59,9 @@ public class StaticCodeAnalyzerTest {
 
     @Test
     public void validateRulesJson() throws IOException {
-        JsonArray rulesArray = new JsonParser().parse(Files.readString(JSON_RULES_FILE_PATH)).getAsJsonArray();
+        JsonObject rulesFile = new JsonParser().parse(Files.readString(JSON_RULES_FILE_PATH)).getAsJsonObject();
+        Assert.assertEquals(rulesFile.get("schemaVersion").getAsString(), "2.0");
+        JsonArray rulesArray = rulesFile.getAsJsonArray("rules");
         Assert.assertEquals(rulesArray.size(), IORule.values().length);
         for (IORule rule : IORule.values()) {
             JsonObject ruleNode = findRuleById(rulesArray, rule.getId());
@@ -74,6 +76,9 @@ public class StaticCodeAnalyzerTest {
         assertNonBlankText(ruleNode, "name");
         assertNonBlankText(ruleNode, "severity");
         assertNonBlankText(ruleNode, "fullDescription");
+        assertNonBlankText(ruleNode, "message");
+        assertNonBlankText(ruleNode, "hint");
+        assertNonBlankText(ruleNode, "remediationEffort");
 
         JsonElement tags = ruleNode.get("tags");
         Assert.assertTrue(tags != null && tags.isJsonArray() && tags.getAsJsonArray().size() > 0,
@@ -108,6 +113,7 @@ public class StaticCodeAnalyzerTest {
         for (IORule rule : IORule.values()) {
             String targetPackageName = "rule" + rule.getId();
             Path targetPackagePath = RESOURCE_PACKAGES_DIRECTORY.resolve(targetPackageName);
+            lockDependencies(targetPackagePath);
             Project project = BuildProject.load(getEnvironmentBuilder(), targetPackagePath);
             TestOptions options = TestOptions.builder(project).setOutputStream(printStream).build();
             TestRunner testRunner = new TestRunner(options);
@@ -139,6 +145,8 @@ public class StaticCodeAnalyzerTest {
                 // The path is supplied by name, out of parameter order
                 Assertions.assertIssue(issues, index, "ballerina/io:1", "main.bal",
                         32, 32, Source.BUILT_IN);
+                Assert.assertEquals(issues.get(0).message(),
+                        "The path passed to `io:fileReadString` is built from user input.");
                 break;
             case AVOID_PRINTING_CONFIGURABLE_VARIABLES:
                 index = 0;
@@ -155,6 +163,8 @@ public class StaticCodeAnalyzerTest {
                         56, 56, Source.BUILT_IN);
                 Assertions.assertIssue(issues, index, "ballerina/io:2", "main.bal",
                         66, 66, Source.BUILT_IN);
+                Assert.assertEquals(issues.get(0).message(),
+                        "Configurable variable `dbPassword` is printed to the console.");
                 break;
             default:
                 Assert.fail("Unhandled rule in validateIssues: " + rule);
@@ -166,6 +176,12 @@ public class StaticCodeAnalyzerTest {
         String jsonOutput = extractJson(console.toString(UTF_8));
         String expectedOutput = Files.readString(EXPECTED_OUTPUT_DIRECTORY.resolve(targetPackageName + ".json"));
         assertJsonEqual(jsonOutput, expectedOutput);
+    }
+
+    private static void lockDependencies(Path packagePath) {
+        BuildProject project = BuildProject.load(getEnvironmentBuilder(), packagePath);
+        project.currentPackage().getCompilation();
+        project.save();
     }
 
     private static ProjectEnvironmentBuilder getEnvironmentBuilder() {

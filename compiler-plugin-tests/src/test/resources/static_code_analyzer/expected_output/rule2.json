@@ -2,301 +2,622 @@
   {
     "location": {
       "filePath": "main.bal",
-      "startLine": 23,
-      "endLine": 23,
-      "startColumn": 0,
-      "endColumn": 6,
-      "startOffset": 828,
-      "length": 6
-    },
-    "rule": {
-      "id": "ballerina:3",
-      "numericId": 3,
-      "description": "Non isolated public function",
-      "ruleKind": "CODE_SMELL"
-    },
-    "source": "BUILT_IN",
-    "fileName": "rule2/main.bal",
-    "filePath": "module-ballerina-io/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule2/main.bal"
-  },
-  {
-    "location": {
-      "filePath": "main.bal",
-      "startLine": 28,
-      "endLine": 28,
-      "startColumn": 0,
-      "endColumn": 6,
-      "startOffset": 942,
-      "length": 6
-    },
-    "rule": {
-      "id": "ballerina:3",
-      "numericId": 3,
-      "description": "Non isolated public function",
-      "ruleKind": "CODE_SMELL"
-    },
-    "source": "BUILT_IN",
-    "fileName": "rule2/main.bal",
-    "filePath": "module-ballerina-io/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule2/main.bal"
-  },
-  {
-    "location": {
-      "filePath": "main.bal",
-      "startLine": 33,
-      "endLine": 33,
-      "startColumn": 0,
-      "endColumn": 6,
-      "startOffset": 1084,
-      "length": 6
-    },
-    "rule": {
-      "id": "ballerina:3",
-      "numericId": 3,
-      "description": "Non isolated public function",
-      "ruleKind": "CODE_SMELL"
-    },
-    "source": "BUILT_IN",
-    "fileName": "rule2/main.bal",
-    "filePath": "module-ballerina-io/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule2/main.bal"
-  },
-  {
-    "location": {
-      "filePath": "main.bal",
-      "startLine": 38,
-      "endLine": 38,
-      "startColumn": 0,
-      "endColumn": 6,
-      "startOffset": 1205,
-      "length": 6
-    },
-    "rule": {
-      "id": "ballerina:3",
-      "numericId": 3,
-      "description": "Non isolated public function",
-      "ruleKind": "CODE_SMELL"
-    },
-    "source": "BUILT_IN",
-    "fileName": "rule2/main.bal",
-    "filePath": "module-ballerina-io/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule2/main.bal"
-  },
-  {
-    "location": {
-      "filePath": "main.bal",
-      "startLine": 44,
-      "endLine": 44,
-      "startColumn": 0,
-      "endColumn": 6,
-      "startOffset": 1345,
-      "length": 6
-    },
-    "rule": {
-      "id": "ballerina:3",
-      "numericId": 3,
-      "description": "Non isolated public function",
-      "ruleKind": "CODE_SMELL"
-    },
-    "source": "BUILT_IN",
-    "fileName": "rule2/main.bal",
-    "filePath": "module-ballerina-io/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule2/main.bal"
-  },
-  {
-    "location": {
-      "filePath": "main.bal",
-      "startLine": 50,
-      "endLine": 50,
-      "startColumn": 0,
-      "endColumn": 6,
-      "startOffset": 1582,
-      "length": 6
-    },
-    "rule": {
-      "id": "ballerina:3",
-      "numericId": 3,
-      "description": "Non isolated public function",
-      "ruleKind": "CODE_SMELL"
-    },
-    "source": "BUILT_IN",
-    "fileName": "rule2/main.bal",
-    "filePath": "module-ballerina-io/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule2/main.bal"
-  },
-  {
-    "location": {
-      "filePath": "main.bal",
-      "startLine": 55,
-      "endLine": 55,
-      "startColumn": 0,
-      "endColumn": 6,
-      "startOffset": 1689,
-      "length": 6
-    },
-    "rule": {
-      "id": "ballerina:3",
-      "numericId": 3,
-      "description": "Non isolated public function",
-      "ruleKind": "CODE_SMELL"
-    },
-    "source": "BUILT_IN",
-    "fileName": "rule2/main.bal",
-    "filePath": "module-ballerina-io/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule2/main.bal"
-  },
-  {
-    "location": {
-      "filePath": "main.bal",
-      "startLine": 60,
-      "endLine": 60,
-      "startColumn": 0,
-      "endColumn": 6,
-      "startOffset": 1861,
-      "length": 6
-    },
-    "rule": {
-      "id": "ballerina:3",
-      "numericId": 3,
-      "description": "Non isolated public function",
-      "ruleKind": "CODE_SMELL"
-    },
-    "source": "BUILT_IN",
-    "fileName": "rule2/main.bal",
-    "filePath": "module-ballerina-io/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule2/main.bal"
-  },
-  {
-    "location": {
-      "filePath": "main.bal",
-      "startLine": 65,
-      "endLine": 65,
-      "startColumn": 0,
-      "endColumn": 6,
-      "startOffset": 2035,
-      "length": 6
-    },
-    "rule": {
-      "id": "ballerina:3",
-      "numericId": 3,
-      "description": "Non isolated public function",
-      "ruleKind": "CODE_SMELL"
-    },
-    "source": "BUILT_IN",
-    "fileName": "rule2/main.bal",
-    "filePath": "module-ballerina-io/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule2/main.bal"
-  },
-  {
-    "location": {
-      "filePath": "main.bal",
       "startLine": 24,
       "endLine": 24,
-      "startColumn": 15,
-      "endColumn": 25,
+      "startColumn": 1,
+      "endColumn": 7,
+      "startOffset": 828,
+      "length": 6,
+      "snippet": "public"
+    },
+    "rule": {
+      "id": "ballerina:3",
+      "numericId": 3,
+      "name": "Public functions should be \"isolated\"",
+      "description": "A public function is not marked `isolated`.",
+      "details": "A public function that is not `isolated` cannot be called from isolated code or from concurrently running workers, because the compiler cannot prove that it is free of data races. This limits how callers can reuse it in concurrent code.",
+      "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-3",
+      "severity": "LOW",
+      "tags": [
+        "concurrency"
+      ],
+      "exceptions": [
+        "A `main` function is not reported, as it is the program's entry point, not an API that other code calls.",
+        "Constructs in test sources are not reported, as they are not part of the public API of the package."
+      ],
+      "remediationEffort": "MEDIUM",
+      "ruleKind": "CODE_SMELL"
+    },
+    "source": "BUILT_IN",
+    "fileName": "rule2/main.bal",
+    "filePath": "module-ballerina-io/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule2/main.bal",
+    "message": "Public function `printSecret` is not `isolated`. Mark function `printSecret` as `isolated`, and fix the calls and mutable state accesses that the compiler then reports.",
+    "partialFingerprints": {
+      "ballerinaScanHash/v1": "efe9bb0626ffb429123b2adcbda545ba:1"
+    }
+  },
+  {
+    "location": {
+      "filePath": "main.bal",
+      "startLine": 25,
+      "endLine": 25,
+      "startColumn": 16,
+      "endColumn": 26,
       "startOffset": 875,
-      "length": 10
+      "length": 10,
+      "snippet": "dbPassword"
     },
     "rule": {
       "id": "ballerina/io:2",
       "numericId": 2,
-      "description": "Configurable variables should not be printed to the console",
+      "name": "Configurable variables should not be printed to the console",
+      "description": "A configurable variable is printed to standard output.",
+      "details": "Configurable variables carry the values supplied at deployment, including credentials and connection secrets. Standard output is collected by the container runtime and forwarded to log aggregators, so a printed value ends up in a durable store that many more people can read.",
+      "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-io-2",
+      "severity": "HIGH",
+      "tags": [
+        "io",
+        "logging"
+      ],
+      "standards": {
+        "cwe": [
+          532,
+          200
+        ],
+        "owasp": [
+          {
+            "year": 2025,
+            "categories": [
+              9
+            ]
+          }
+        ]
+      },
+      "remediationEffort": "TRIVIAL",
       "ruleKind": "VULNERABILITY"
     },
     "source": "BUILT_IN",
     "fileName": "rule2/main.bal",
-    "filePath": "module-ballerina-io/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule2/main.bal"
+    "filePath": "module-ballerina-io/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule2/main.bal",
+    "message": "Configurable variable `dbPassword` is printed to the console. Print a value that identifies the configuration instead of the configuration itself, or mask the sensitive parts.",
+    "partialFingerprints": {
+      "ballerinaScanHash/v1": "caa13de48cd490665c90e66ab75e58c9:1"
+    }
   },
   {
     "location": {
       "filePath": "main.bal",
       "startLine": 29,
       "endLine": 29,
-      "startColumn": 47,
-      "endColumn": 55,
+      "startColumn": 1,
+      "endColumn": 7,
+      "startOffset": 942,
+      "length": 6,
+      "snippet": "public"
+    },
+    "rule": {
+      "id": "ballerina:3",
+      "numericId": 3,
+      "name": "Public functions should be \"isolated\"",
+      "description": "A public function is not marked `isolated`.",
+      "details": "A public function that is not `isolated` cannot be called from isolated code or from concurrently running workers, because the compiler cannot prove that it is free of data races. This limits how callers can reuse it in concurrent code.",
+      "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-3",
+      "severity": "LOW",
+      "tags": [
+        "concurrency"
+      ],
+      "exceptions": [
+        "A `main` function is not reported, as it is the program's entry point, not an API that other code calls.",
+        "Constructs in test sources are not reported, as they are not part of the public API of the package."
+      ],
+      "remediationEffort": "MEDIUM",
+      "ruleKind": "CODE_SMELL"
+    },
+    "source": "BUILT_IN",
+    "fileName": "rule2/main.bal",
+    "filePath": "module-ballerina-io/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule2/main.bal",
+    "message": "Public function `printSecretInTemplate` is not `isolated`. Mark function `printSecretInTemplate` as `isolated`, and fix the calls and mutable state accesses that the compiler then reports.",
+    "partialFingerprints": {
+      "ballerinaScanHash/v1": "23407c76dcea99868247000029de3a87:1"
+    }
+  },
+  {
+    "location": {
+      "filePath": "main.bal",
+      "startLine": 30,
+      "endLine": 30,
+      "startColumn": 48,
+      "endColumn": 56,
       "startOffset": 1031,
-      "length": 8
+      "length": 8,
+      "snippet": "apiToken"
     },
     "rule": {
       "id": "ballerina/io:2",
       "numericId": 2,
-      "description": "Configurable variables should not be printed to the console",
+      "name": "Configurable variables should not be printed to the console",
+      "description": "A configurable variable is printed to standard output.",
+      "details": "Configurable variables carry the values supplied at deployment, including credentials and connection secrets. Standard output is collected by the container runtime and forwarded to log aggregators, so a printed value ends up in a durable store that many more people can read.",
+      "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-io-2",
+      "severity": "HIGH",
+      "tags": [
+        "io",
+        "logging"
+      ],
+      "standards": {
+        "cwe": [
+          532,
+          200
+        ],
+        "owasp": [
+          {
+            "year": 2025,
+            "categories": [
+              9
+            ]
+          }
+        ]
+      },
+      "remediationEffort": "TRIVIAL",
       "ruleKind": "VULNERABILITY"
     },
     "source": "BUILT_IN",
     "fileName": "rule2/main.bal",
-    "filePath": "module-ballerina-io/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule2/main.bal"
+    "filePath": "module-ballerina-io/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule2/main.bal",
+    "message": "Configurable variable `apiToken` is printed to the console. Print a value that identifies the configuration instead of the configuration itself, or mask the sensitive parts.",
+    "partialFingerprints": {
+      "ballerinaScanHash/v1": "fe46df54767e11c5d1d364c1fffe1122:1"
+    }
   },
   {
     "location": {
       "filePath": "main.bal",
       "startLine": 34,
       "endLine": 34,
-      "startColumn": 13,
-      "endColumn": 23,
+      "startColumn": 1,
+      "endColumn": 7,
+      "startOffset": 1084,
+      "length": 6,
+      "snippet": "public"
+    },
+    "rule": {
+      "id": "ballerina:3",
+      "numericId": 3,
+      "name": "Public functions should be \"isolated\"",
+      "description": "A public function is not marked `isolated`.",
+      "details": "A public function that is not `isolated` cannot be called from isolated code or from concurrently running workers, because the compiler cannot prove that it is free of data races. This limits how callers can reuse it in concurrent code.",
+      "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-3",
+      "severity": "LOW",
+      "tags": [
+        "concurrency"
+      ],
+      "exceptions": [
+        "A `main` function is not reported, as it is the program's entry point, not an API that other code calls.",
+        "Constructs in test sources are not reported, as they are not part of the public API of the package."
+      ],
+      "remediationEffort": "MEDIUM",
+      "ruleKind": "CODE_SMELL"
+    },
+    "source": "BUILT_IN",
+    "fileName": "rule2/main.bal",
+    "filePath": "module-ballerina-io/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule2/main.bal",
+    "message": "Public function `printSecretWithoutNewline` is not `isolated`. Mark function `printSecretWithoutNewline` as `isolated`, and fix the calls and mutable state accesses that the compiler then reports.",
+    "partialFingerprints": {
+      "ballerinaScanHash/v1": "98e6e6dd5584a7013596ea288bbe9d48:1"
+    }
+  },
+  {
+    "location": {
+      "filePath": "main.bal",
+      "startLine": 35,
+      "endLine": 35,
+      "startColumn": 14,
+      "endColumn": 24,
       "startOffset": 1143,
-      "length": 10
+      "length": 10,
+      "snippet": "dbPassword"
     },
     "rule": {
       "id": "ballerina/io:2",
       "numericId": 2,
-      "description": "Configurable variables should not be printed to the console",
+      "name": "Configurable variables should not be printed to the console",
+      "description": "A configurable variable is printed to standard output.",
+      "details": "Configurable variables carry the values supplied at deployment, including credentials and connection secrets. Standard output is collected by the container runtime and forwarded to log aggregators, so a printed value ends up in a durable store that many more people can read.",
+      "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-io-2",
+      "severity": "HIGH",
+      "tags": [
+        "io",
+        "logging"
+      ],
+      "standards": {
+        "cwe": [
+          532,
+          200
+        ],
+        "owasp": [
+          {
+            "year": 2025,
+            "categories": [
+              9
+            ]
+          }
+        ]
+      },
+      "remediationEffort": "TRIVIAL",
       "ruleKind": "VULNERABILITY"
     },
     "source": "BUILT_IN",
     "fileName": "rule2/main.bal",
-    "filePath": "module-ballerina-io/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule2/main.bal"
+    "filePath": "module-ballerina-io/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule2/main.bal",
+    "message": "Configurable variable `dbPassword` is printed to the console. Print a value that identifies the configuration instead of the configuration itself, or mask the sensitive parts.",
+    "partialFingerprints": {
+      "ballerinaScanHash/v1": "d4c3d9f7b2f7c5e5f242bdc517d68a34:1"
+    }
+  },
+  {
+    "location": {
+      "filePath": "main.bal",
+      "startLine": 39,
+      "endLine": 39,
+      "startColumn": 1,
+      "endColumn": 7,
+      "startOffset": 1205,
+      "length": 6,
+      "snippet": "public"
+    },
+    "rule": {
+      "id": "ballerina:3",
+      "numericId": 3,
+      "name": "Public functions should be \"isolated\"",
+      "description": "A public function is not marked `isolated`.",
+      "details": "A public function that is not `isolated` cannot be called from isolated code or from concurrently running workers, because the compiler cannot prove that it is free of data races. This limits how callers can reuse it in concurrent code.",
+      "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-3",
+      "severity": "LOW",
+      "tags": [
+        "concurrency"
+      ],
+      "exceptions": [
+        "A `main` function is not reported, as it is the program's entry point, not an API that other code calls.",
+        "Constructs in test sources are not reported, as they are not part of the public API of the package."
+      ],
+      "remediationEffort": "MEDIUM",
+      "ruleKind": "CODE_SMELL"
+    },
+    "source": "BUILT_IN",
+    "fileName": "rule2/main.bal",
+    "filePath": "module-ballerina-io/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule2/main.bal",
+    "message": "Public function `printLocalValue` is not `isolated`. Mark function `printLocalValue` as `isolated`, and fix the calls and mutable state accesses that the compiler then reports.",
+    "partialFingerprints": {
+      "ballerinaScanHash/v1": "165ea2a5295fd3363285e15c756f8f49:1"
+    }
+  },
+  {
+    "location": {
+      "filePath": "main.bal",
+      "startLine": 45,
+      "endLine": 45,
+      "startColumn": 1,
+      "endColumn": 7,
+      "startOffset": 1345,
+      "length": 6,
+      "snippet": "public"
+    },
+    "rule": {
+      "id": "ballerina:3",
+      "numericId": 3,
+      "name": "Public functions should be \"isolated\"",
+      "description": "A public function is not marked `isolated`.",
+      "details": "A public function that is not `isolated` cannot be called from isolated code or from concurrently running workers, because the compiler cannot prove that it is free of data races. This limits how callers can reuse it in concurrent code.",
+      "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-3",
+      "severity": "LOW",
+      "tags": [
+        "concurrency"
+      ],
+      "exceptions": [
+        "A `main` function is not reported, as it is the program's entry point, not an API that other code calls.",
+        "Constructs in test sources are not reported, as they are not part of the public API of the package."
+      ],
+      "remediationEffort": "MEDIUM",
+      "ruleKind": "CODE_SMELL"
+    },
+    "source": "BUILT_IN",
+    "fileName": "rule2/main.bal",
+    "filePath": "module-ballerina-io/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule2/main.bal",
+    "message": "Public function `printLiteral` is not `isolated`. Mark function `printLiteral` as `isolated`, and fix the calls and mutable state accesses that the compiler then reports.",
+    "partialFingerprints": {
+      "ballerinaScanHash/v1": "c6d00c173a1a456a04e143ff47e7b33b:1"
+    }
   },
   {
     "location": {
       "filePath": "main.bal",
       "startLine": 51,
       "endLine": 51,
-      "startColumn": 15,
-      "endColumn": 25,
+      "startColumn": 1,
+      "endColumn": 7,
+      "startOffset": 1582,
+      "length": 6,
+      "snippet": "public"
+    },
+    "rule": {
+      "id": "ballerina:3",
+      "numericId": 3,
+      "name": "Public functions should be \"isolated\"",
+      "description": "A public function is not marked `isolated`.",
+      "details": "A public function that is not `isolated` cannot be called from isolated code or from concurrently running workers, because the compiler cannot prove that it is free of data races. This limits how callers can reuse it in concurrent code.",
+      "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-3",
+      "severity": "LOW",
+      "tags": [
+        "concurrency"
+      ],
+      "exceptions": [
+        "A `main` function is not reported, as it is the program's entry point, not an API that other code calls.",
+        "Constructs in test sources are not reported, as they are not part of the public API of the package."
+      ],
+      "remediationEffort": "MEDIUM",
+      "ruleKind": "CODE_SMELL"
+    },
+    "source": "BUILT_IN",
+    "fileName": "rule2/main.bal",
+    "filePath": "module-ballerina-io/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule2/main.bal",
+    "message": "Public function `printRetryCount` is not `isolated`. Mark function `printRetryCount` as `isolated`, and fix the calls and mutable state accesses that the compiler then reports.",
+    "partialFingerprints": {
+      "ballerinaScanHash/v1": "8fb3955f42006411f65e927b410ff637:1"
+    }
+  },
+  {
+    "location": {
+      "filePath": "main.bal",
+      "startLine": 52,
+      "endLine": 52,
+      "startColumn": 16,
+      "endColumn": 26,
       "startOffset": 1633,
-      "length": 10
+      "length": 10,
+      "snippet": "retryCount"
     },
     "rule": {
       "id": "ballerina/io:2",
       "numericId": 2,
-      "description": "Configurable variables should not be printed to the console",
+      "name": "Configurable variables should not be printed to the console",
+      "description": "A configurable variable is printed to standard output.",
+      "details": "Configurable variables carry the values supplied at deployment, including credentials and connection secrets. Standard output is collected by the container runtime and forwarded to log aggregators, so a printed value ends up in a durable store that many more people can read.",
+      "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-io-2",
+      "severity": "HIGH",
+      "tags": [
+        "io",
+        "logging"
+      ],
+      "standards": {
+        "cwe": [
+          532,
+          200
+        ],
+        "owasp": [
+          {
+            "year": 2025,
+            "categories": [
+              9
+            ]
+          }
+        ]
+      },
+      "remediationEffort": "TRIVIAL",
       "ruleKind": "VULNERABILITY"
     },
     "source": "BUILT_IN",
     "fileName": "rule2/main.bal",
-    "filePath": "module-ballerina-io/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule2/main.bal"
+    "filePath": "module-ballerina-io/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule2/main.bal",
+    "message": "Configurable variable `retryCount` is printed to the console. Print a value that identifies the configuration instead of the configuration itself, or mask the sensitive parts.",
+    "partialFingerprints": {
+      "ballerinaScanHash/v1": "9b28b32f6b2f04cac8111c5b393b58c1:1"
+    }
   },
   {
     "location": {
       "filePath": "main.bal",
       "startLine": 56,
       "endLine": 56,
-      "startColumn": 43,
-      "endColumn": 51,
+      "startColumn": 1,
+      "endColumn": 7,
+      "startOffset": 1689,
+      "length": 6,
+      "snippet": "public"
+    },
+    "rule": {
+      "id": "ballerina:3",
+      "numericId": 3,
+      "name": "Public functions should be \"isolated\"",
+      "description": "A public function is not marked `isolated`.",
+      "details": "A public function that is not `isolated` cannot be called from isolated code or from concurrently running workers, because the compiler cannot prove that it is free of data races. This limits how callers can reuse it in concurrent code.",
+      "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-3",
+      "severity": "LOW",
+      "tags": [
+        "concurrency"
+      ],
+      "exceptions": [
+        "A `main` function is not reported, as it is the program's entry point, not an API that other code calls.",
+        "Constructs in test sources are not reported, as they are not part of the public API of the package."
+      ],
+      "remediationEffort": "MEDIUM",
+      "ruleKind": "CODE_SMELL"
+    },
+    "source": "BUILT_IN",
+    "fileName": "rule2/main.bal",
+    "filePath": "module-ballerina-io/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule2/main.bal",
+    "message": "Public function `printSecretConcatenated` is not `isolated`. Mark function `printSecretConcatenated` as `isolated`, and fix the calls and mutable state accesses that the compiler then reports.",
+    "partialFingerprints": {
+      "ballerinaScanHash/v1": "72881636c16985331c5de9c8e19b3297:1"
+    }
+  },
+  {
+    "location": {
+      "filePath": "main.bal",
+      "startLine": 57,
+      "endLine": 57,
+      "startColumn": 44,
+      "endColumn": 52,
       "startOffset": 1776,
-      "length": 8
+      "length": 8,
+      "snippet": "apiToken"
     },
     "rule": {
       "id": "ballerina/io:2",
       "numericId": 2,
-      "description": "Configurable variables should not be printed to the console",
+      "name": "Configurable variables should not be printed to the console",
+      "description": "A configurable variable is printed to standard output.",
+      "details": "Configurable variables carry the values supplied at deployment, including credentials and connection secrets. Standard output is collected by the container runtime and forwarded to log aggregators, so a printed value ends up in a durable store that many more people can read.",
+      "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-io-2",
+      "severity": "HIGH",
+      "tags": [
+        "io",
+        "logging"
+      ],
+      "standards": {
+        "cwe": [
+          532,
+          200
+        ],
+        "owasp": [
+          {
+            "year": 2025,
+            "categories": [
+              9
+            ]
+          }
+        ]
+      },
+      "remediationEffort": "TRIVIAL",
       "ruleKind": "VULNERABILITY"
     },
     "source": "BUILT_IN",
     "fileName": "rule2/main.bal",
-    "filePath": "module-ballerina-io/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule2/main.bal"
+    "filePath": "module-ballerina-io/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule2/main.bal",
+    "message": "Configurable variable `apiToken` is printed to the console. Print a value that identifies the configuration instead of the configuration itself, or mask the sensitive parts.",
+    "partialFingerprints": {
+      "ballerinaScanHash/v1": "b782c8caa42f7828c926824b33199015:1"
+    }
+  },
+  {
+    "location": {
+      "filePath": "main.bal",
+      "startLine": 61,
+      "endLine": 61,
+      "startColumn": 1,
+      "endColumn": 7,
+      "startOffset": 1861,
+      "length": 6,
+      "snippet": "public"
+    },
+    "rule": {
+      "id": "ballerina:3",
+      "numericId": 3,
+      "name": "Public functions should be \"isolated\"",
+      "description": "A public function is not marked `isolated`.",
+      "details": "A public function that is not `isolated` cannot be called from isolated code or from concurrently running workers, because the compiler cannot prove that it is free of data races. This limits how callers can reuse it in concurrent code.",
+      "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-3",
+      "severity": "LOW",
+      "tags": [
+        "concurrency"
+      ],
+      "exceptions": [
+        "A `main` function is not reported, as it is the program's entry point, not an API that other code calls.",
+        "Constructs in test sources are not reported, as they are not part of the public API of the package."
+      ],
+      "remediationEffort": "MEDIUM",
+      "ruleKind": "CODE_SMELL"
+    },
+    "source": "BUILT_IN",
+    "fileName": "rule2/main.bal",
+    "filePath": "module-ballerina-io/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule2/main.bal",
+    "message": "Public function `printConcatenatedLiteral` is not `isolated`. Mark function `printConcatenatedLiteral` as `isolated`, and fix the calls and mutable state accesses that the compiler then reports.",
+    "partialFingerprints": {
+      "ballerinaScanHash/v1": "96dd0501ade0bf01deb648ccd07228ef:1"
+    }
   },
   {
     "location": {
       "filePath": "main.bal",
       "startLine": 66,
       "endLine": 66,
-      "startColumn": 42,
-      "endColumn": 50,
+      "startColumn": 1,
+      "endColumn": 7,
+      "startOffset": 2035,
+      "length": 6,
+      "snippet": "public"
+    },
+    "rule": {
+      "id": "ballerina:3",
+      "numericId": 3,
+      "name": "Public functions should be \"isolated\"",
+      "description": "A public function is not marked `isolated`.",
+      "details": "A public function that is not `isolated` cannot be called from isolated code or from concurrently running workers, because the compiler cannot prove that it is free of data races. This limits how callers can reuse it in concurrent code.",
+      "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-3",
+      "severity": "LOW",
+      "tags": [
+        "concurrency"
+      ],
+      "exceptions": [
+        "A `main` function is not reported, as it is the program's entry point, not an API that other code calls.",
+        "Constructs in test sources are not reported, as they are not part of the public API of the package."
+      ],
+      "remediationEffort": "MEDIUM",
+      "ruleKind": "CODE_SMELL"
+    },
+    "source": "BUILT_IN",
+    "fileName": "rule2/main.bal",
+    "filePath": "module-ballerina-io/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule2/main.bal",
+    "message": "Public function `printSecretConcatenatedInTemplate` is not `isolated`. Mark function `printSecretConcatenatedInTemplate` as `isolated`, and fix the calls and mutable state accesses that the compiler then reports.",
+    "partialFingerprints": {
+      "ballerinaScanHash/v1": "1c78bb560f46c58b190042d5450927a3:1"
+    }
+  },
+  {
+    "location": {
+      "filePath": "main.bal",
+      "startLine": 67,
+      "endLine": 67,
+      "startColumn": 43,
+      "endColumn": 51,
       "startOffset": 2131,
-      "length": 8
+      "length": 8,
+      "snippet": "apiToken"
     },
     "rule": {
       "id": "ballerina/io:2",
       "numericId": 2,
-      "description": "Configurable variables should not be printed to the console",
+      "name": "Configurable variables should not be printed to the console",
+      "description": "A configurable variable is printed to standard output.",
+      "details": "Configurable variables carry the values supplied at deployment, including credentials and connection secrets. Standard output is collected by the container runtime and forwarded to log aggregators, so a printed value ends up in a durable store that many more people can read.",
+      "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-io-2",
+      "severity": "HIGH",
+      "tags": [
+        "io",
+        "logging"
+      ],
+      "standards": {
+        "cwe": [
+          532,
+          200
+        ],
+        "owasp": [
+          {
+            "year": 2025,
+            "categories": [
+              9
+            ]
+          }
+        ]
+      },
+      "remediationEffort": "TRIVIAL",
       "ruleKind": "VULNERABILITY"
     },
     "source": "BUILT_IN",
     "fileName": "rule2/main.bal",
-    "filePath": "module-ballerina-io/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule2/main.bal"
+    "filePath": "module-ballerina-io/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule2/main.bal",
+    "message": "Configurable variable `apiToken` is printed to the console. Print a value that identifies the configuration instead of the configuration itself, or mask the sensitive parts.",
+    "partialFingerprints": {
+      "ballerinaScanHash/v1": "28d85df4824a11d4175e6ad5e3f4273a:1"
+    }
   }
 ]

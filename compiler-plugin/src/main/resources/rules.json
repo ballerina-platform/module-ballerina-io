@@ -1,51 +1,115 @@
-[
-  {
-    "id": 1,
-    "kind": "VULNERABILITY",
-    "name": "I/O function calls should not be vulnerable to path injection attacks",
-    "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-io-1",
-    "severity": "HIGH",
-    "description": "I/O function calls should not be vulnerable to path injection attacks",
-    "fullDescription": "A path passed to an I/O operation is built from user input, allowing access to unintended files. When user-controlled input is concatenated into a path passed to an I/O read or write, an attacker can supply traversal sequences such as `../` to reach files outside the intended location. Validate the input against an allow-list, or resolve the path and confirm it stays within the intended directory.",
-    "tags": [
-      "io",
-      "injection"
-    ],
-    "standards": {
-      "cwe": [
-        22
+{
+  "$schema": "https://ballerina.io/schemas/scan/rules-2.0.json",
+  "schemaVersion": "2.0",
+  "rules": [
+    {
+      "id": 1,
+      "kind": "VULNERABILITY",
+      "severity": "HIGH",
+      "name": "I/O function calls should not be vulnerable to path injection attacks",
+      "description": "A path passed to an I/O operation is built from user input.",
+      "fullDescription": "When user input is used in a path passed to an I/O read or write, an attacker can supply traversal sequences such as `../` to reach files outside the intended location.",
+      "message": "The path passed to this I/O function is built from user input.",
+      "hint": "Map the user input to a fixed set of files, or resolve the path and check that it stays within the intended directory.",
+      "remediationEffort": "MEDIUM",
+      "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-io-1",
+      "tags": [
+        "io",
+        "injection"
       ],
-      "owasp": [
-        {
-          "year": 2025,
-          "categories": [1]
+      "standards": {
+        "cwe": [
+          22
+        ],
+        "owasp": [
+          {
+            "year": 2025,
+            "categories": [
+              1
+            ]
+          }
+        ]
+      },
+      "examples": {
+        "noncompliant": [
+          {
+            "code": "import ballerina/http;\nimport ballerina/io;\n\nservice /fileService on new http:Listener(8080) {\n   resource function get file(string fileName) returns string|error {\n       // User input is directly concatenated into the file path\n       string filePath = \"./resources/\" + fileName;\n\n       // Reading file without validating the path\n       string content = check io:fileReadString(filePath); // Noncompliant\n       return content;\n   }\n}\n"
+          }
+        ],
+        "compliant": [
+          {
+            "description": "Map the user input to a fixed set of files instead of building a path from it.",
+            "code": "import ballerina/http;\nimport ballerina/io;\n\n// Files that can be served, keyed by the name a client asks for\nfinal readonly & map<string> servedFiles = {\n    \"terms\": \"./resources/terms.txt\",\n    \"privacy\": \"./resources/privacy.txt\"\n};\n\nservice /fileService on new http:Listener(8080) {\n    resource function get file(string fileName) returns string|http:NotFound|error {\n        string? filePath = servedFiles[fileName];\n        if filePath is () {\n            return http:NOT_FOUND;\n        }\n        return io:fileReadString(filePath);\n    }\n}\n"
+          }
+        ]
+      },
+      "lifecycle": {
+        "added": {
+          "distribution": "2201.12.0",
+          "scanTool": "0.5.0",
+          "library": "1.8.0"
         }
-      ]
-    }
-  },
-  {
-    "id": 2,
-    "kind": "VULNERABILITY",
-    "name": "Configurable variables should not be printed to the console",
-    "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-io-2",
-    "severity": "HIGH",
-    "description": "Configurable variables should not be printed to the console",
-    "fullDescription": "Configurable variables carry the values supplied at deployment, which is where credentials and connection secrets live. Standard output is collected by the container runtime and forwarded to whatever log aggregator the platform uses, so printing one puts it in a durable store that far more people can read than can read the deployment configuration. Avoid printing configurable variables directly; if a value must be surfaced for diagnostics, mask or redact the sensitive parts first.",
-    "tags": [
-      "io",
-      "logging"
-    ],
-    "standards": {
-      "cwe": [
-        532,
-        200
+      },
+      "extensions": {
+        "sonar": {
+          "cleanCodeAttribute": "COMPLETE"
+        }
+      }
+    },
+    {
+      "id": 2,
+      "kind": "VULNERABILITY",
+      "severity": "HIGH",
+      "name": "Configurable variables should not be printed to the console",
+      "description": "A configurable variable is printed to standard output.",
+      "fullDescription": "Configurable variables carry the values supplied at deployment, including credentials and connection secrets. Standard output is collected by the container runtime and forwarded to log aggregators, so a printed value ends up in a durable store that many more people can read.",
+      "message": "A configurable variable is printed to the console.",
+      "hint": "Print a value that identifies the configuration instead of the configuration itself, or mask the sensitive parts.",
+      "remediationEffort": "TRIVIAL",
+      "helpUri": "https://ballerina.io/learn/scan-rules/#ballerina-io-2",
+      "tags": [
+        "io",
+        "logging"
       ],
-      "owasp": [
-        {
-          "year": 2025,
-          "categories": [9]
+      "standards": {
+        "cwe": [
+          532,
+          200
+        ],
+        "owasp": [
+          {
+            "year": 2025,
+            "categories": [
+              9
+            ]
+          }
+        ]
+      },
+      "examples": {
+        "noncompliant": [
+          {
+            "code": "import ballerina/io;\n\nconfigurable string dbPassword = ?;\n\npublic function connect() {\n    io:println(dbPassword); // Noncompliant\n    io:println(string `Connecting with ${dbPassword}`); // Noncompliant\n}\n"
+          }
+        ],
+        "compliant": [
+          {
+            "description": "Print a value that identifies the configuration rather than the configuration itself, or omit the statement.",
+            "code": "import ballerina/io;\n\nconfigurable string dbPassword = ?;\n\npublic function connect() {\n    io:println(\"Connecting to the configured database\");\n}\n"
+          }
+        ]
+      },
+      "lifecycle": {
+        "added": {
+          "distribution": "2201.12.0",
+          "scanTool": "0.10.0",
+          "library": "1.8.2"
         }
-      ]
+      },
+      "extensions": {
+        "sonar": {
+          "cleanCodeAttribute": "TRUSTWORTHY"
+        }
+      }
     }
-  }
-]
+  ]
+}

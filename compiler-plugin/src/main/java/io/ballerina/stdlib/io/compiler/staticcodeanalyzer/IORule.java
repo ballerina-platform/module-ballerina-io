@@ -27,10 +27,10 @@ import static io.ballerina.stdlib.io.compiler.staticcodeanalyzer.RuleFactory.cre
  * Represents static code rules specific to the Ballerina File package.
  */
 public enum IORule {
-    AVOID_PATH_TRAVERSAL(createRule(1, "I/O function calls should not be vulnerable to path" +
-            " injection attacks", VULNERABILITY)),
-    AVOID_PRINTING_CONFIGURABLE_VARIABLES(createRule(2,
-            "Configurable variables should not be printed to the console", VULNERABILITY));
+    AVOID_PATH_TRAVERSAL(createRule(1, "A path passed to an I/O operation is built from user input.",
+            VULNERABILITY)),
+    AVOID_PRINTING_CONFIGURABLE_VARIABLES(createRule(2, "A configurable variable is printed to standard output.",
+            VULNERABILITY));
 
     private final Rule rule;
 

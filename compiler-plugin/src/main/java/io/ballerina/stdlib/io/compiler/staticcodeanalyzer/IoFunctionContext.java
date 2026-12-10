@@ -27,6 +27,7 @@ import io.ballerina.compiler.syntax.tree.FunctionCallExpressionNode;
 import io.ballerina.compiler.syntax.tree.NamedArgumentNode;
 import io.ballerina.compiler.syntax.tree.PositionalArgumentNode;
 import io.ballerina.projects.Document;
+import io.ballerina.scan.IssueDetails;
 import io.ballerina.scan.Reporter;
 import io.ballerina.tools.diagnostics.Location;
 
@@ -47,6 +48,7 @@ public class IoFunctionContext {
     private final Document document;
     private final List<SemanticModel> semanticModels;
     private final String functionName;
+    private final String qualifiedFunctionName;
     private final Location functionLocation;
     private final List<ExpressionNode> positionalArguments;
     private final Map<String, ExpressionNode> namedArguments;
@@ -66,6 +68,7 @@ public class IoFunctionContext {
         this.document = document;
         this.semanticModels = List.copyOf(semanticModels);
         this.functionName = functionName;
+        this.qualifiedFunctionName = functionCall.functionName().toSourceCode().strip();
         this.functionLocation = functionCall.location();
         this.positionalArguments = collectPositionalArguments(functionCall);
         this.namedArguments = collectNamedArguments(functionCall);
@@ -98,6 +101,15 @@ public class IoFunctionContext {
      */
     public String getFunctionName() {
         return this.functionName;
+    }
+
+    /**
+     * The name of the called IO function as written at the call site, such as {@code io:println}.
+     *
+     * @return the called function's name with its module prefix
+     */
+    public String getQualifiedFunctionName() {
+        return this.qualifiedFunctionName;
     }
 
     /**
@@ -173,6 +185,17 @@ public class IoFunctionContext {
      */
     public void reportIssue(Location location, int ruleId) {
         this.reporter.reportIssue(this.document, location, ruleId);
+    }
+
+    /**
+     * Report an issue against this call with a message that names the code it is about.
+     *
+     * @param location the location to report at
+     * @param ruleId   the rule reporting the issue
+     * @param message  what is wrong at the location
+     */
+    public void reportIssue(Location location, int ruleId, String message) {
+        this.reporter.reportIssue(this.document, location, ruleId, IssueDetails.builder().message(message).build());
     }
 
     /**
