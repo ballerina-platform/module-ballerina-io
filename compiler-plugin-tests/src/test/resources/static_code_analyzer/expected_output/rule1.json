@@ -34,7 +34,7 @@
     "rule": {
       "id": "ballerina/io:1",
       "numericId": 1,
-      "description": "A path passed to an I/O operation is built from user input.",
+      "description": "A path passed to an I/O operation is built by concatenation and may include untrusted input.",
       "ruleKind": "VULNERABILITY"
     },
     "source": "BUILT_IN",
@@ -55,7 +55,7 @@
     "rule": {
       "id": "ballerina/io:1",
       "numericId": 1,
-      "description": "A path passed to an I/O operation is built from user input.",
+      "description": "A path passed to an I/O operation is built by concatenation and may include untrusted input.",
       "ruleKind": "VULNERABILITY"
     },
     "source": "BUILT_IN",

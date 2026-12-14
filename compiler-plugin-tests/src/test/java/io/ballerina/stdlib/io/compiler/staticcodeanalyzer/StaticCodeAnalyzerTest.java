@@ -22,6 +22,7 @@ import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
+import io.ballerina.projects.DiagnosticResult;
 import io.ballerina.projects.Project;
 import io.ballerina.projects.ProjectEnvironmentBuilder;
 import io.ballerina.projects.directory.BuildProject;
@@ -128,7 +129,9 @@ public class StaticCodeAnalyzerTest {
 
     private void validateRules(List<Rule> rules, JsonArray rulesArray) {
         for (IORule rule : IORule.values()) {
-            String description = findRuleById(rulesArray, rule.getId()).get("description").getAsString();
+            JsonObject ruleNode = findRuleById(rulesArray, rule.getId());
+            Assert.assertNotNull(ruleNode, "Rule with id " + rule.getId() + " not found in rules.json");
+            String description = ruleNode.get("description").getAsString();
             Assertions.assertRule(rules, "ballerina/io:" + rule.getId(), description, RuleKind.VULNERABILITY);
         }
     }
@@ -173,10 +176,11 @@ public class StaticCodeAnalyzerTest {
         assertJsonEqual(jsonOutput, expectedOutput);
     }
 
-    // The scan refuses a package whose dependencies are not locked, so lock them against the io version under test
-    private static void lockDependencies(Path packagePath) {
+    private static void lockDependencies(Path packagePath) throws IOException {
+        Files.deleteIfExists(packagePath.resolve("Dependencies.toml"));
         BuildProject project = BuildProject.load(getEnvironmentBuilder(), packagePath);
-        project.currentPackage().getCompilation();
+        DiagnosticResult diagnostics = project.currentPackage().getCompilation().diagnosticResult();
+        Assert.assertFalse(diagnostics.hasErrors(), diagnostics.errors().toString());
         project.save();
     }
 

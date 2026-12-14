@@ -46,9 +46,11 @@ public enum IORule {
         return this.rule;
     }
 
+    // TODO: Use rule.name() once balScanVersion is 1.0.0. Scan tool 0.11.2 has no Rule.name(), so
+    //  description() holds the rule name.
     @Override
     public String toString() {
         return "{\"id\":" + this.getId() + ", \"kind\":\"" + this.rule.kind() + "\"," +
-                " \"description\" : \"" + this.rule.description() + "\"}";
+                " \"name\" : \"" + this.rule.description() + "\"}";
     }
 }
