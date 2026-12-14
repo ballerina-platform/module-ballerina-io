@@ -67,8 +67,16 @@ public class StaticCodeAnalyzerTest {
             Assert.assertNotNull(ruleNode, "Rule with id " + rule.getId() + " not found in rules.json");
             Assert.assertEquals(ruleNode.get("kind").getAsString(), rule.getRule().kind().toString());
             Assert.assertEquals(ruleNode.get("name").getAsString(), rule.getRule().description());
+            validateRuleString(rule, ruleNode);
             validateEnrichedRuleMetadata(ruleNode);
         }
+    }
+
+    private void validateRuleString(IORule rule, JsonObject ruleNode) {
+        JsonObject ruleString = new JsonParser().parse(rule.toString()).getAsJsonObject();
+        Assert.assertEquals(ruleString.get("id").getAsInt(), rule.getId());
+        Assert.assertEquals(ruleString.get("kind").getAsString(), ruleNode.get("kind").getAsString());
+        Assert.assertEquals(ruleString.get("name").getAsString(), ruleNode.get("name").getAsString());
     }
 
     private void validateEnrichedRuleMetadata(JsonObject ruleNode) {
