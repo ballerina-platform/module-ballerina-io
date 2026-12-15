@@ -22,7 +22,6 @@ import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
-import io.ballerina.projects.DiagnosticResult;
 import io.ballerina.projects.Project;
 import io.ballerina.projects.ProjectEnvironmentBuilder;
 import io.ballerina.projects.directory.BuildProject;
@@ -121,7 +120,6 @@ public class StaticCodeAnalyzerTest {
         for (IORule rule : IORule.values()) {
             String targetPackageName = "rule" + rule.getId();
             Path targetPackagePath = RESOURCE_PACKAGES_DIRECTORY.resolve(targetPackageName);
-            lockDependencies(targetPackagePath);
             Project project = BuildProject.load(getEnvironmentBuilder(), targetPackagePath);
             TestOptions options = TestOptions.builder(project).setOutputStream(printStream).build();
             TestRunner testRunner = new TestRunner(options);
@@ -182,14 +180,6 @@ public class StaticCodeAnalyzerTest {
         String jsonOutput = extractJson(console.toString(UTF_8));
         String expectedOutput = Files.readString(EXPECTED_OUTPUT_DIRECTORY.resolve(targetPackageName + ".json"));
         assertJsonEqual(jsonOutput, expectedOutput);
-    }
-
-    private static void lockDependencies(Path packagePath) throws IOException {
-        Files.deleteIfExists(packagePath.resolve("Dependencies.toml"));
-        BuildProject project = BuildProject.load(getEnvironmentBuilder(), packagePath);
-        DiagnosticResult diagnostics = project.currentPackage().getCompilation().diagnosticResult();
-        Assert.assertFalse(diagnostics.hasErrors(), diagnostics.errors().toString());
-        project.save();
     }
 
     private static ProjectEnvironmentBuilder getEnvironmentBuilder() {

@@ -2,13 +2,12 @@
   {
     "location": {
       "filePath": "main.bal",
-      "startLine": 31,
-      "endLine": 31,
-      "startColumn": 1,
-      "endColumn": 7,
+      "startLine": 30,
+      "endLine": 30,
+      "startColumn": 0,
+      "endColumn": 6,
       "startOffset": 1093,
-      "length": 6,
-      "snippet": "public"
+      "length": 6
     },
     "rule": {
       "id": "ballerina:3",
@@ -23,13 +22,12 @@
   {
     "location": {
       "filePath": "main.bal",
-      "startLine": 24,
-      "endLine": 24,
-      "startColumn": 32,
-      "endColumn": 59,
+      "startLine": 23,
+      "endLine": 23,
+      "startColumn": 31,
+      "endColumn": 58,
       "startOffset": 894,
-      "length": 27,
-      "snippet": "io:fileReadString(filePath)"
+      "length": 27
     },
     "rule": {
       "id": "ballerina/io:1",
@@ -44,13 +42,12 @@
   {
     "location": {
       "filePath": "main.bal",
-      "startLine": 33,
-      "endLine": 33,
-      "startColumn": 11,
-      "endColumn": 60,
+      "startLine": 32,
+      "endLine": 32,
+      "startColumn": 10,
+      "endColumn": 59,
       "startOffset": 1197,
-      "length": 49,
-      "snippet": "io:fileWriteString(content = \"data\", path = path)"
+      "length": 49
     },
     "rule": {
       "id": "ballerina/io:1",
