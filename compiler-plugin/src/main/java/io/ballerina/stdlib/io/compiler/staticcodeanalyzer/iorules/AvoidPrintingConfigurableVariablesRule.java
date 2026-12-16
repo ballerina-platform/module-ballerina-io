@@ -29,6 +29,7 @@ import io.ballerina.stdlib.io.compiler.staticcodeanalyzer.IoFunctionContext;
 import java.util.Set;
 
 import static io.ballerina.stdlib.io.compiler.staticcodeanalyzer.IORule.AVOID_PRINTING_CONFIGURABLE_VARIABLES;
+import static io.ballerina.stdlib.io.compiler.staticcodeanalyzer.IoFunctionContext.quoteCode;
 
 /**
  * Rule to detect a configurable variable written to the console.
@@ -41,6 +42,8 @@ import static io.ballerina.stdlib.io.compiler.staticcodeanalyzer.IORule.AVOID_PR
 public class AvoidPrintingConfigurableVariablesRule implements IoFunctionRule {
 
     private static final Set<String> PRINT_FUNCTIONS = Set.of("print", "println");
+    private static final String MESSAGE = "Configurable variable `%s` is printed to the console.";
+    private static final String HINT = "Remove `%s` from the `%s` call, or mask its sensitive parts.";
 
     @Override
     public void analyze(IoFunctionContext context) {
@@ -83,7 +86,9 @@ public class AvoidPrintingConfigurableVariablesRule implements IoFunctionRule {
 
     private void reportIfConfigurable(IoFunctionContext context, ExpressionNode expression) {
         if (context.isConfigurable(expression)) {
-            context.reportIssue(expression.location(), getRuleId());
+            String variable = expression.toSourceCode().trim();
+            context.reportIssue(expression.location(), getRuleId(), quoteCode(MESSAGE, variable),
+                    quoteCode(HINT, variable, context.getFunctionName()));
         }
     }
 

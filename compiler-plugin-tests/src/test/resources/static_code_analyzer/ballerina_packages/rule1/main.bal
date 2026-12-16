@@ -32,3 +32,8 @@ public function writeUserFile(string userInput) returns error? {
     string path = userInput;
     check io:fileWriteString(content = "data", path = path);
 }
+
+// The path is too long to quote, so the issue uses the hint of the rule
+isolated function readReport(string name) returns string|error {
+    return io:fileReadString("./resources/reports/production/archived/quarterly/summaries/" + name);
+}

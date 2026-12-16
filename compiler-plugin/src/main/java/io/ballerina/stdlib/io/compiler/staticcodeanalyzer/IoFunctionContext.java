@@ -27,10 +27,12 @@ import io.ballerina.compiler.syntax.tree.FunctionCallExpressionNode;
 import io.ballerina.compiler.syntax.tree.NamedArgumentNode;
 import io.ballerina.compiler.syntax.tree.PositionalArgumentNode;
 import io.ballerina.projects.Document;
+import io.ballerina.scan.IssueDetails;
 import io.ballerina.scan.Reporter;
 import io.ballerina.tools.diagnostics.Location;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -42,6 +44,7 @@ import java.util.Optional;
 public class IoFunctionContext {
 
     private static final String CONFIGURABLE_QUALIFIER = "CONFIGURABLE";
+    private static final int MAX_QUOTED_LENGTH = 60;
 
     private final Reporter reporter;
     private final Document document;
@@ -166,13 +169,37 @@ public class IoFunctionContext {
     }
 
     /**
-     * Report an issue against this call.
+     * Report an issue against this call, with a message and a hint that name the code they are about.
+     * <p>
+     * When either is empty, the issue uses the one of its rule in {@code rules.json}.
      *
      * @param location the location to report at
      * @param ruleId   the rule reporting the issue
+     * @param message  the message of the issue, as created by {@link #quoteCode}
+     * @param hint     the hint of the issue, as created by {@link #quoteCode}
      */
-    public void reportIssue(Location location, int ruleId) {
-        this.reporter.reportIssue(this.document, location, ruleId);
+    public void reportIssue(Location location, int ruleId, Optional<String> message, Optional<String> hint) {
+        IssueDetails.Builder details = IssueDetails.builder();
+        message.ifPresent(details::message);
+        hint.ifPresent(details::hint);
+        this.reporter.reportIssue(this.document, location, ruleId, details.build());
+    }
+
+    /**
+     * Create a text that quotes code.
+     *
+     * @param format the text, with a {@code %s} for each piece of code
+     * @param code   the code to quote
+     * @return the text, or empty if any of the code cannot be quoted
+     */
+    public static Optional<String> quoteCode(String format, String... code) {
+        return Arrays.stream(code).allMatch(IoFunctionContext::isQuotable)
+                ? Optional.of(String.format(format, (Object[]) code)) : Optional.empty();
+    }
+
+    private static boolean isQuotable(String code) {
+        return !code.isBlank() && code.length() <= MAX_QUOTED_LENGTH
+                && code.chars().noneMatch(character -> character == '`' || character == '\n' || character == '\r');
     }
 
     /**

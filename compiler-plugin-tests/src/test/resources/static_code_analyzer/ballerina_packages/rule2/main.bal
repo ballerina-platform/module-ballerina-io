@@ -66,3 +66,9 @@ public function printConcatenatedLiteral() {
 public function printSecretConcatenatedInTemplate() {
     io:println(string `token=${"value=" + apiToken}`);
 }
+
+configurable string databaseConnectionPasswordForTheProductionReportingServiceReplica = ?;
+
+public function printSecretWithLongName() {
+    io:println(databaseConnectionPasswordForTheProductionReportingServiceReplica);
+}
