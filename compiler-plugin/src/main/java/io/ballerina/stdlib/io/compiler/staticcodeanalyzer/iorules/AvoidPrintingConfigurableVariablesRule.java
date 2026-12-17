@@ -43,7 +43,8 @@ public class AvoidPrintingConfigurableVariablesRule implements IoFunctionRule {
 
     private static final Set<String> PRINT_FUNCTIONS = Set.of("print", "println");
     private static final String MESSAGE = "Configurable variable `%s` is printed to the console.";
-    private static final String HINT = "Remove `%s` from the `%s` call, or mask its sensitive parts.";
+    private static final String HINT =
+            "Print a value that identifies the configuration instead of `%s`, or mask its sensitive parts.";
 
     @Override
     public void analyze(IoFunctionContext context) {
@@ -88,7 +89,7 @@ public class AvoidPrintingConfigurableVariablesRule implements IoFunctionRule {
         if (context.isConfigurable(expression)) {
             String variable = expression.toSourceCode().trim();
             context.reportIssue(expression.location(), getRuleId(), quoteCode(MESSAGE, variable),
-                    quoteCode(HINT, variable, context.getFunctionName()));
+                    quoteCode(HINT, variable));
         }
     }
 

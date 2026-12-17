@@ -22,6 +22,7 @@ import io.ballerina.projects.plugins.CompilerPlugin;
 import io.ballerina.projects.plugins.CompilerPluginContext;
 import io.ballerina.scan.ScannerContext;
 import io.ballerina.stdlib.io.compiler.staticcodeanalyzer.IOCodeAnalyzer;
+import io.ballerina.stdlib.io.compiler.staticcodeanalyzer.ScanToolCompatibility;
 
 import static io.ballerina.stdlib.io.compiler.Constants.SCANNER_CONTEXT;
 
@@ -34,6 +35,7 @@ public class IOCompilerPlugin extends CompilerPlugin {
     public void init(CompilerPluginContext context) {
         Object object = context.userData().get(SCANNER_CONTEXT);
         if (object instanceof ScannerContext scannerContext) {
+            ScanToolCompatibility.warnIfOutdated();
             context.addCodeAnalyzer(new IOCodeAnalyzer(scannerContext.getReporter()));
         }
     }

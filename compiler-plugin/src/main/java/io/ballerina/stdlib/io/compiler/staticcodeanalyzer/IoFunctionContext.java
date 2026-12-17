@@ -171,18 +171,21 @@ public class IoFunctionContext {
     /**
      * Report an issue against this call, with a message and a hint that name the code they are about.
      * <p>
-     * When either is empty, the issue uses the one of its rule in {@code rules.json}.
+     * When either is {@code null}, the issue uses the one of its rule in {@code rules.json}. A scan tool older than
+     * 1.0.0 takes neither, so the issue then uses both of its rule.
      *
      * @param location the location to report at
      * @param ruleId   the rule reporting the issue
-     * @param message  the message of the issue, as created by {@link #quoteCode}
-     * @param hint     the hint of the issue, as created by {@link #quoteCode}
+     * @param message  the message of the issue, as created by {@link #quoteCode}, or {@code null}
+     * @param hint     the hint of the issue, as created by {@link #quoteCode}, or {@code null}
      */
-    public void reportIssue(Location location, int ruleId, Optional<String> message, Optional<String> hint) {
-        IssueDetails.Builder details = IssueDetails.builder();
-        message.ifPresent(details::message);
-        hint.ifPresent(details::hint);
-        this.reporter.reportIssue(this.document, location, ruleId, details.build());
+    public void reportIssue(Location location, int ruleId, String message, String hint) {
+        if (!ScanToolCompatibility.supportsIssueDetails()) {
+            this.reporter.reportIssue(this.document, location, ruleId);
+            return;
+        }
+        this.reporter.reportIssue(this.document, location, ruleId,
+                IssueDetails.builder().message(message).hint(hint).build());
     }
 
     /**
@@ -190,11 +193,11 @@ public class IoFunctionContext {
      *
      * @param format the text, with a {@code %s} for each piece of code
      * @param code   the code to quote
-     * @return the text, or empty if any of the code cannot be quoted
+     * @return the text, or {@code null} if any of the code cannot be quoted
      */
-    public static Optional<String> quoteCode(String format, String... code) {
+    public static String quoteCode(String format, String... code) {
         return Arrays.stream(code).allMatch(IoFunctionContext::isQuotable)
-                ? Optional.of(String.format(format, (Object[]) code)) : Optional.empty();
+                ? String.format(format, (Object[]) code) : null;
     }
 
     private static boolean isQuotable(String code) {

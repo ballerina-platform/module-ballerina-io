@@ -45,7 +45,8 @@ public class AvoidPathTraversalRule implements IoFunctionRule {
 
     private static final String PATH_PARAM = "path";
     private static final int PATH_POSITION = 0;
-    private static final String MESSAGE = "The path passed to `%s` is built from user input.";
+    private static final String MESSAGE =
+            "The path passed to `%s` is built by concatenation and may include untrusted input.";
     private static final String HINT = "Map the user input to a fixed set of files instead of building `%s` from it.";
 
     @Override

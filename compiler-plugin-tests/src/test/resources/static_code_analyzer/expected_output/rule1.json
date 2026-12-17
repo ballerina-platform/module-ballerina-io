@@ -41,7 +41,7 @@
     "source": "BUILT_IN",
     "fileName": "rule1/main.bal",
     "filePath": "module-ballerina-io/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule1/main.bal",
-    "message": "The path passed to `fileReadString` is built from user input. Map the user input to a fixed set of files instead of building `filePath` from it.",
+    "message": "The path passed to `fileReadString` is built by concatenation and may include untrusted input. Map the user input to a fixed set of files instead of building `filePath` from it.",
     "partialFingerprints": {
       "ballerinaScanHash/v1": "5b7fad2f5e89aa288544d6486c97829d:1"
     }
@@ -125,7 +125,7 @@
     "source": "BUILT_IN",
     "fileName": "rule1/main.bal",
     "filePath": "module-ballerina-io/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule1/main.bal",
-    "message": "The path passed to `fileWriteString` is built from user input. Map the user input to a fixed set of files instead of building `path` from it.",
+    "message": "The path passed to `fileWriteString` is built by concatenation and may include untrusted input. Map the user input to a fixed set of files instead of building `path` from it.",
     "partialFingerprints": {
       "ballerinaScanHash/v1": "992d057c3fad10bb4b64a22a20e5f0b9:1"
     }
@@ -172,7 +172,7 @@
     "source": "BUILT_IN",
     "fileName": "rule1/main.bal",
     "filePath": "module-ballerina-io/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule1/main.bal",
-    "message": "The path passed to `fileReadString` is built from user input. Map the user input to a fixed set of files instead of building a path from it.",
+    "message": "The path passed to `fileReadString` is built by concatenation and may include untrusted input. Map the user input to a fixed set of files instead of building a path from it.",
     "partialFingerprints": {
       "ballerinaScanHash/v1": "ffb1aa06fb515022727557e152980dba:1"
     }
