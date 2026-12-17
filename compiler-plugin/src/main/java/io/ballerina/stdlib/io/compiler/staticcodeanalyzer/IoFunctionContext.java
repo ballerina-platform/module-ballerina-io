@@ -44,7 +44,6 @@ import java.util.Optional;
 public class IoFunctionContext {
 
     private static final String CONFIGURABLE_QUALIFIER = "CONFIGURABLE";
-    private static final int MAX_QUOTED_LENGTH = 60;
 
     private final Reporter reporter;
     private final Document document;
@@ -171,38 +170,46 @@ public class IoFunctionContext {
     /**
      * Report an issue against this call, with a message and a hint that name the code they are about.
      * <p>
-     * When either is {@code null}, the issue uses the one of its rule in {@code rules.json}. A scan tool older than
-     * 1.0.0 takes neither, so the issue then uses both of its rule.
+     * The scan tool sets each only when all of its code can be quoted; otherwise the issue uses the one of its rule in
+     * {@code rules.json}. A scan tool older than 1.0.0 takes neither, so the issue then uses both of its rule.
      *
      * @param location the location to report at
      * @param ruleId   the rule reporting the issue
-     * @param message  the message of the issue, as created by {@link #quoteCode}, or {@code null}
-     * @param hint     the hint of the issue, as created by {@link #quoteCode}, or {@code null}
+     * @param message  the message of the issue, as created by {@link #quoteCode}
+     * @param hint     the hint of the issue, as created by {@link #quoteCode}
      */
-    public void reportIssue(Location location, int ruleId, String message, String hint) {
+    public void reportIssue(Location location, int ruleId, QuotedText message, QuotedText hint) {
         if (!ScanToolCompatibility.supportsIssueDetails()) {
             this.reporter.reportIssue(this.document, location, ruleId);
             return;
         }
-        this.reporter.reportIssue(this.document, location, ruleId,
-                IssueDetails.builder().message(message).hint(hint).build());
+        this.reporter.reportIssue(this.document, location, ruleId, IssueDetails.builder()
+                .message(message.format(), message.code().toArray(String[]::new))
+                .hint(hint.format(), hint.code().toArray(String[]::new))
+                .build());
     }
 
     /**
-     * Create a text that quotes code.
+     * Create a text that quotes code, for {@link #reportIssue}.
      *
      * @param format the text, with a {@code %s} for each piece of code
      * @param code   the code to quote
-     * @return the text, or {@code null} if any of the code cannot be quoted
+     * @return the text and its code
      */
-    public static String quoteCode(String format, String... code) {
-        return Arrays.stream(code).allMatch(IoFunctionContext::isQuotable)
-                ? String.format(format, (Object[]) code) : null;
+    public static QuotedText quoteCode(String format, String... code) {
+        return new QuotedText(format, Arrays.asList(code));
     }
 
-    private static boolean isQuotable(String code) {
-        return !code.isBlank() && code.length() <= MAX_QUOTED_LENGTH
-                && code.chars().noneMatch(character -> character == '`' || character == '\n' || character == '\r');
+    /**
+     * A text that quotes code, which the scan tool fills in only when all of the code can be quoted.
+     *
+     * @param format the text, with a {@code %s} for each piece of code
+     * @param code   the code to quote
+     */
+    public record QuotedText(String format, List<String> code) {
+        public QuotedText {
+            code = List.copyOf(code);
+        }
     }
 
     /**

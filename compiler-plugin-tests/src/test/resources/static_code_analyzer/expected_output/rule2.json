@@ -31,7 +31,8 @@
     "source": "BUILT_IN",
     "fileName": "rule2/main.bal",
     "filePath": "module-ballerina-io/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule2/main.bal",
-    "message": "Public function `printSecret` is not `isolated`. Mark function `printSecret` as `isolated`, and fix the calls and mutable state accesses that the compiler then reports.",
+    "message": "Public function `printSecret` is not `isolated`.",
+    "hint": "Mark function `printSecret` as `isolated`, and fix the calls and mutable state accesses that the compiler then reports.",
     "partialFingerprints": {
       "ballerinaScanHash/v1": "efe9bb0626ffb429123b2adcbda545ba:1"
     }
@@ -79,7 +80,8 @@
     "source": "BUILT_IN",
     "fileName": "rule2/main.bal",
     "filePath": "module-ballerina-io/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule2/main.bal",
-    "message": "Configurable variable `dbPassword` is printed to the console. Print a value that identifies the configuration instead of `dbPassword`, or mask its sensitive parts.",
+    "message": "Configurable variable `dbPassword` is printed to the console.",
+    "hint": "Print a value that identifies the configuration instead of `dbPassword`, or mask its sensitive parts.",
     "partialFingerprints": {
       "ballerinaScanHash/v1": "caa13de48cd490665c90e66ab75e58c9:1"
     }
@@ -116,7 +118,8 @@
     "source": "BUILT_IN",
     "fileName": "rule2/main.bal",
     "filePath": "module-ballerina-io/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule2/main.bal",
-    "message": "Public function `printSecretInTemplate` is not `isolated`. Mark function `printSecretInTemplate` as `isolated`, and fix the calls and mutable state accesses that the compiler then reports.",
+    "message": "Public function `printSecretInTemplate` is not `isolated`.",
+    "hint": "Mark function `printSecretInTemplate` as `isolated`, and fix the calls and mutable state accesses that the compiler then reports.",
     "partialFingerprints": {
       "ballerinaScanHash/v1": "23407c76dcea99868247000029de3a87:1"
     }
@@ -164,7 +167,8 @@
     "source": "BUILT_IN",
     "fileName": "rule2/main.bal",
     "filePath": "module-ballerina-io/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule2/main.bal",
-    "message": "Configurable variable `apiToken` is printed to the console. Print a value that identifies the configuration instead of `apiToken`, or mask its sensitive parts.",
+    "message": "Configurable variable `apiToken` is printed to the console.",
+    "hint": "Print a value that identifies the configuration instead of `apiToken`, or mask its sensitive parts.",
     "partialFingerprints": {
       "ballerinaScanHash/v1": "fe46df54767e11c5d1d364c1fffe1122:1"
     }
@@ -201,7 +205,8 @@
     "source": "BUILT_IN",
     "fileName": "rule2/main.bal",
     "filePath": "module-ballerina-io/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule2/main.bal",
-    "message": "Public function `printSecretWithoutNewline` is not `isolated`. Mark function `printSecretWithoutNewline` as `isolated`, and fix the calls and mutable state accesses that the compiler then reports.",
+    "message": "Public function `printSecretWithoutNewline` is not `isolated`.",
+    "hint": "Mark function `printSecretWithoutNewline` as `isolated`, and fix the calls and mutable state accesses that the compiler then reports.",
     "partialFingerprints": {
       "ballerinaScanHash/v1": "98e6e6dd5584a7013596ea288bbe9d48:1"
     }
@@ -249,7 +254,8 @@
     "source": "BUILT_IN",
     "fileName": "rule2/main.bal",
     "filePath": "module-ballerina-io/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule2/main.bal",
-    "message": "Configurable variable `dbPassword` is printed to the console. Print a value that identifies the configuration instead of `dbPassword`, or mask its sensitive parts.",
+    "message": "Configurable variable `dbPassword` is printed to the console.",
+    "hint": "Print a value that identifies the configuration instead of `dbPassword`, or mask its sensitive parts.",
     "partialFingerprints": {
       "ballerinaScanHash/v1": "d4c3d9f7b2f7c5e5f242bdc517d68a34:1"
     }
@@ -286,7 +292,8 @@
     "source": "BUILT_IN",
     "fileName": "rule2/main.bal",
     "filePath": "module-ballerina-io/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule2/main.bal",
-    "message": "Public function `printLocalValue` is not `isolated`. Mark function `printLocalValue` as `isolated`, and fix the calls and mutable state accesses that the compiler then reports.",
+    "message": "Public function `printLocalValue` is not `isolated`.",
+    "hint": "Mark function `printLocalValue` as `isolated`, and fix the calls and mutable state accesses that the compiler then reports.",
     "partialFingerprints": {
       "ballerinaScanHash/v1": "165ea2a5295fd3363285e15c756f8f49:1"
     }
@@ -323,7 +330,8 @@
     "source": "BUILT_IN",
     "fileName": "rule2/main.bal",
     "filePath": "module-ballerina-io/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule2/main.bal",
-    "message": "Public function `printLiteral` is not `isolated`. Mark function `printLiteral` as `isolated`, and fix the calls and mutable state accesses that the compiler then reports.",
+    "message": "Public function `printLiteral` is not `isolated`.",
+    "hint": "Mark function `printLiteral` as `isolated`, and fix the calls and mutable state accesses that the compiler then reports.",
     "partialFingerprints": {
       "ballerinaScanHash/v1": "c6d00c173a1a456a04e143ff47e7b33b:1"
     }
@@ -360,7 +368,8 @@
     "source": "BUILT_IN",
     "fileName": "rule2/main.bal",
     "filePath": "module-ballerina-io/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule2/main.bal",
-    "message": "Public function `printRetryCount` is not `isolated`. Mark function `printRetryCount` as `isolated`, and fix the calls and mutable state accesses that the compiler then reports.",
+    "message": "Public function `printRetryCount` is not `isolated`.",
+    "hint": "Mark function `printRetryCount` as `isolated`, and fix the calls and mutable state accesses that the compiler then reports.",
     "partialFingerprints": {
       "ballerinaScanHash/v1": "8fb3955f42006411f65e927b410ff637:1"
     }
@@ -408,7 +417,8 @@
     "source": "BUILT_IN",
     "fileName": "rule2/main.bal",
     "filePath": "module-ballerina-io/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule2/main.bal",
-    "message": "Configurable variable `retryCount` is printed to the console. Print a value that identifies the configuration instead of `retryCount`, or mask its sensitive parts.",
+    "message": "Configurable variable `retryCount` is printed to the console.",
+    "hint": "Print a value that identifies the configuration instead of `retryCount`, or mask its sensitive parts.",
     "partialFingerprints": {
       "ballerinaScanHash/v1": "9b28b32f6b2f04cac8111c5b393b58c1:1"
     }
@@ -445,7 +455,8 @@
     "source": "BUILT_IN",
     "fileName": "rule2/main.bal",
     "filePath": "module-ballerina-io/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule2/main.bal",
-    "message": "Public function `printSecretConcatenated` is not `isolated`. Mark function `printSecretConcatenated` as `isolated`, and fix the calls and mutable state accesses that the compiler then reports.",
+    "message": "Public function `printSecretConcatenated` is not `isolated`.",
+    "hint": "Mark function `printSecretConcatenated` as `isolated`, and fix the calls and mutable state accesses that the compiler then reports.",
     "partialFingerprints": {
       "ballerinaScanHash/v1": "72881636c16985331c5de9c8e19b3297:1"
     }
@@ -493,7 +504,8 @@
     "source": "BUILT_IN",
     "fileName": "rule2/main.bal",
     "filePath": "module-ballerina-io/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule2/main.bal",
-    "message": "Configurable variable `apiToken` is printed to the console. Print a value that identifies the configuration instead of `apiToken`, or mask its sensitive parts.",
+    "message": "Configurable variable `apiToken` is printed to the console.",
+    "hint": "Print a value that identifies the configuration instead of `apiToken`, or mask its sensitive parts.",
     "partialFingerprints": {
       "ballerinaScanHash/v1": "b782c8caa42f7828c926824b33199015:1"
     }
@@ -530,7 +542,8 @@
     "source": "BUILT_IN",
     "fileName": "rule2/main.bal",
     "filePath": "module-ballerina-io/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule2/main.bal",
-    "message": "Public function `printConcatenatedLiteral` is not `isolated`. Mark function `printConcatenatedLiteral` as `isolated`, and fix the calls and mutable state accesses that the compiler then reports.",
+    "message": "Public function `printConcatenatedLiteral` is not `isolated`.",
+    "hint": "Mark function `printConcatenatedLiteral` as `isolated`, and fix the calls and mutable state accesses that the compiler then reports.",
     "partialFingerprints": {
       "ballerinaScanHash/v1": "96dd0501ade0bf01deb648ccd07228ef:1"
     }
@@ -567,7 +580,8 @@
     "source": "BUILT_IN",
     "fileName": "rule2/main.bal",
     "filePath": "module-ballerina-io/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule2/main.bal",
-    "message": "Public function `printSecretConcatenatedInTemplate` is not `isolated`. Mark function `printSecretConcatenatedInTemplate` as `isolated`, and fix the calls and mutable state accesses that the compiler then reports.",
+    "message": "Public function `printSecretConcatenatedInTemplate` is not `isolated`.",
+    "hint": "Mark function `printSecretConcatenatedInTemplate` as `isolated`, and fix the calls and mutable state accesses that the compiler then reports.",
     "partialFingerprints": {
       "ballerinaScanHash/v1": "1c78bb560f46c58b190042d5450927a3:1"
     }
@@ -615,7 +629,8 @@
     "source": "BUILT_IN",
     "fileName": "rule2/main.bal",
     "filePath": "module-ballerina-io/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule2/main.bal",
-    "message": "Configurable variable `apiToken` is printed to the console. Print a value that identifies the configuration instead of `apiToken`, or mask its sensitive parts.",
+    "message": "Configurable variable `apiToken` is printed to the console.",
+    "hint": "Print a value that identifies the configuration instead of `apiToken`, or mask its sensitive parts.",
     "partialFingerprints": {
       "ballerinaScanHash/v1": "28d85df4824a11d4175e6ad5e3f4273a:1"
     }
@@ -652,7 +667,8 @@
     "source": "BUILT_IN",
     "fileName": "rule2/main.bal",
     "filePath": "module-ballerina-io/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule2/main.bal",
-    "message": "Public function `printSecretWithLongName` is not `isolated`. Mark function `printSecretWithLongName` as `isolated`, and fix the calls and mutable state accesses that the compiler then reports.",
+    "message": "Public function `printSecretWithLongName` is not `isolated`.",
+    "hint": "Mark function `printSecretWithLongName` as `isolated`, and fix the calls and mutable state accesses that the compiler then reports.",
     "partialFingerprints": {
       "ballerinaScanHash/v1": "8b73867df6e32505756da15d5e55a95b:1"
     }
@@ -700,7 +716,8 @@
     "source": "BUILT_IN",
     "fileName": "rule2/main.bal",
     "filePath": "module-ballerina-io/compiler-plugin-tests/src/test/resources/static_code_analyzer/ballerina_packages/rule2/main.bal",
-    "message": "A configurable variable is printed to the console. Print a value that identifies the configuration instead of the configuration itself, or mask the sensitive parts.",
+    "message": "A configurable variable is printed to the console.",
+    "hint": "Print a value that identifies the configuration instead of the configuration itself, or mask the sensitive parts.",
     "partialFingerprints": {
       "ballerinaScanHash/v1": "a66491ec5b21629b7a6f9232594d3126:1"
     }
