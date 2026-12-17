@@ -32,7 +32,6 @@ import io.ballerina.scan.Reporter;
 import io.ballerina.tools.diagnostics.Location;
 
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -168,48 +167,28 @@ public class IoFunctionContext {
     }
 
     /**
-     * Report an issue against this call, with a message and a hint that name the code they are about.
+     * Report an issue against this call, with a message and a hint that each quote a piece of code.
      * <p>
-     * The scan tool sets each only when all of its code can be quoted; otherwise the issue uses the one of its rule in
+     * The scan tool sets each only when its code can be quoted; otherwise the issue uses the one of its rule in
      * {@code rules.json}. A scan tool older than 1.0.0 takes neither, so the issue then uses both of its rule.
      *
-     * @param location the location to report at
-     * @param ruleId   the rule reporting the issue
-     * @param message  the message of the issue, as created by {@link #quoteCode}
-     * @param hint     the hint of the issue, as created by {@link #quoteCode}
+     * @param location      the location to report at
+     * @param ruleId        the rule reporting the issue
+     * @param messageFormat the message, with a {@code %s} for its code
+     * @param messageCode   the code the message quotes
+     * @param hintFormat    the hint, with a {@code %s} for its code
+     * @param hintCode      the code the hint quotes
      */
-    public void reportIssue(Location location, int ruleId, QuotedText message, QuotedText hint) {
+    public void reportIssue(Location location, int ruleId, String messageFormat, String messageCode,
+                            String hintFormat, String hintCode) {
         if (!ScanToolCompatibility.supportsIssueDetails()) {
             this.reporter.reportIssue(this.document, location, ruleId);
             return;
         }
         this.reporter.reportIssue(this.document, location, ruleId, IssueDetails.builder()
-                .message(message.format(), message.code().toArray(String[]::new))
-                .hint(hint.format(), hint.code().toArray(String[]::new))
+                .message(messageFormat, messageCode)
+                .hint(hintFormat, hintCode)
                 .build());
-    }
-
-    /**
-     * Create a text that quotes code, for {@link #reportIssue}.
-     *
-     * @param format the text, with a {@code %s} for each piece of code
-     * @param code   the code to quote
-     * @return the text and its code
-     */
-    public static QuotedText quoteCode(String format, String... code) {
-        return new QuotedText(format, Arrays.asList(code));
-    }
-
-    /**
-     * A text that quotes code, which the scan tool fills in only when all of the code can be quoted.
-     *
-     * @param format the text, with a {@code %s} for each piece of code
-     * @param code   the code to quote
-     */
-    public record QuotedText(String format, List<String> code) {
-        public QuotedText {
-            code = List.copyOf(code);
-        }
     }
 
     /**

@@ -33,7 +33,6 @@ import io.ballerina.stdlib.io.compiler.staticcodeanalyzer.IoFunctionContext;
 
 import static io.ballerina.stdlib.io.compiler.Constants.IO_FUNCTIONS;
 import static io.ballerina.stdlib.io.compiler.staticcodeanalyzer.IORule.AVOID_PATH_TRAVERSAL;
-import static io.ballerina.stdlib.io.compiler.staticcodeanalyzer.IoFunctionContext.quoteCode;
 
 /**
  * Rule to detect a file path built from untrusted input.
@@ -54,8 +53,7 @@ public class AvoidPathTraversalRule implements IoFunctionRule {
         context.getArgument(PATH_POSITION, PATH_PARAM)
                 .filter(path -> !isSafePath(path))
                 .ifPresent(path -> context.reportIssue(context.getFunctionLocation(), getRuleId(),
-                        quoteCode(MESSAGE, context.getFunctionName()),
-                        quoteCode(HINT, path.toSourceCode().trim())));
+                        MESSAGE, context.getFunctionName(), HINT, path.toSourceCode().trim()));
     }
 
     @Override
