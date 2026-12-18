@@ -29,7 +29,8 @@ import java.util.concurrent.atomic.AtomicBoolean;
  */
 public final class ScanToolCompatibility {
 
-    static final String ISSUE_DETAILS_CLASS = "io.ballerina.scan.IssueDetails";
+    // Builds before scan tool 1.0.0 was released have IssueDetails, but not the methods that quote code
+    static final String ISSUE_DETAILS_BUILDER_CLASS = "io.ballerina.scan.IssueDetails$Builder";
     static final String OUTDATED_SCAN_TOOL_WARNING = "warning: [ballerina/io] scan tool 1.0.0 or later is needed " +
             "to show the message and hint of each I/O scan issue; run 'bal tool update scan' to update it";
 
@@ -60,9 +61,10 @@ public final class ScanToolCompatibility {
 
     static boolean isIssueDetailsAvailable(ClassLoader classLoader) {
         try {
-            Class.forName(ISSUE_DETAILS_CLASS, false, classLoader);
+            Class.forName(ISSUE_DETAILS_BUILDER_CLASS, false, classLoader)
+                    .getMethod("message", String.class, String[].class);
             return true;
-        } catch (ClassNotFoundException e) {
+        } catch (ClassNotFoundException | NoSuchMethodException e) {
             return false;
         }
     }
