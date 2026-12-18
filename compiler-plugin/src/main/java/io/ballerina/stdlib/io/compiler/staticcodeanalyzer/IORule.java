@@ -18,37 +18,20 @@
 
 package io.ballerina.stdlib.io.compiler.staticcodeanalyzer;
 
-import io.ballerina.scan.Rule;
-
-import static io.ballerina.scan.RuleKind.VULNERABILITY;
-import static io.ballerina.stdlib.io.compiler.staticcodeanalyzer.RuleFactory.createRule;
-
 /**
- * Represents static code rules specific to the Ballerina File package.
+ * Identifies the static code rules of the Ballerina IO package, which are defined in {@code rules.json}.
  */
 public enum IORule {
-    AVOID_PATH_TRAVERSAL(createRule(1, "I/O function calls should not be vulnerable to path" +
-            " injection attacks", VULNERABILITY)),
-    AVOID_PRINTING_CONFIGURABLE_VARIABLES(createRule(2,
-            "Configurable variables should not be printed to the console", VULNERABILITY));
+    AVOID_PATH_TRAVERSAL(1),
+    AVOID_PRINTING_CONFIGURABLE_VARIABLES(2);
 
-    private final Rule rule;
+    private final int id;
 
-    IORule(Rule rule) {
-        this.rule = rule;
+    IORule(int id) {
+        this.id = id;
     }
 
     public int getId() {
-        return this.rule.numericId();
-    }
-
-    public Rule getRule() {
-        return this.rule;
-    }
-
-    @Override
-    public String toString() {
-        return "{\"id\":" + this.getId() + ", \"kind\":\"" + this.rule.kind() + "\"," +
-                " \"description\" : \"" + this.rule.description() + "\"}";
+        return this.id;
     }
 }

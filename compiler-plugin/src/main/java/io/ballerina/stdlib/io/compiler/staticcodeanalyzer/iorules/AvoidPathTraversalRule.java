@@ -30,8 +30,7 @@ import io.ballerina.compiler.syntax.tree.StatementNode;
 import io.ballerina.compiler.syntax.tree.SyntaxKind;
 import io.ballerina.compiler.syntax.tree.VariableDeclarationNode;
 import io.ballerina.stdlib.io.compiler.staticcodeanalyzer.IoFunctionContext;
-
-import java.util.Optional;
+import io.ballerina.stdlib.io.compiler.staticcodeanalyzer.ScanToolCompatibility;
 
 import static io.ballerina.stdlib.io.compiler.Constants.IO_FUNCTIONS;
 import static io.ballerina.stdlib.io.compiler.staticcodeanalyzer.IORule.AVOID_PATH_TRAVERSAL;
@@ -46,12 +45,16 @@ public class AvoidPathTraversalRule implements IoFunctionRule {
 
     private static final String PATH_PARAM = "path";
     private static final int PATH_POSITION = 0;
+    private static final String MESSAGE =
+            "The path passed to `%s` is built by concatenation and may include untrusted input.";
+    private static final String HINT = "Map the user input to a fixed set of files instead of building `%s` from it.";
 
     @Override
     public void analyze(IoFunctionContext context) {
-        if (!isSafePath(context)) {
-            context.reportIssue(context.getFunctionLocation(), getRuleId());
-        }
+        context.getArgument(PATH_POSITION, PATH_PARAM)
+                .filter(path -> !isSafePath(path))
+                .ifPresent(path -> context.reportIssue(context.getFunctionLocation(), getRuleId(),
+                        MESSAGE, context.getFunctionName(), HINT, ScanToolCompatibility.code(path)));
     }
 
     @Override
@@ -64,13 +67,7 @@ public class AvoidPathTraversalRule implements IoFunctionRule {
         return IO_FUNCTIONS.contains(context.getFunctionName());
     }
 
-    private boolean isSafePath(IoFunctionContext context) {
-        Optional<ExpressionNode> firstArgument = context.getArgument(PATH_POSITION, PATH_PARAM);
-        if (firstArgument.isEmpty()) {
-            return true;
-        }
-        ExpressionNode argument = firstArgument.get();
-
+    private boolean isSafePath(ExpressionNode argument) {
         if (argument instanceof BinaryExpressionNode binaryExpression &&
                 binaryExpression.operator().kind() == SyntaxKind.PLUS_TOKEN) {
             return false;

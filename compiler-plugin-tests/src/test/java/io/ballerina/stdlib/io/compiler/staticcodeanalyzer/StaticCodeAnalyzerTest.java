@@ -64,16 +64,19 @@ public class StaticCodeAnalyzerTest {
         for (IORule rule : IORule.values()) {
             JsonObject ruleNode = findRuleById(rulesArray, rule.getId());
             Assert.assertNotNull(ruleNode, "Rule with id " + rule.getId() + " not found in rules.json");
-            Assert.assertEquals(ruleNode.get("kind").getAsString(), rule.getRule().kind().toString());
-            Assert.assertEquals(ruleNode.get("description").getAsString(), rule.getRule().description());
+            assertNonBlankText(ruleNode, "kind");
+            assertNonBlankText(ruleNode, "name");
             validateEnrichedRuleMetadata(ruleNode);
         }
     }
 
     private void validateEnrichedRuleMetadata(JsonObject ruleNode) {
-        assertNonBlankText(ruleNode, "name");
+        assertNonBlankText(ruleNode, "description");
         assertNonBlankText(ruleNode, "severity");
         assertNonBlankText(ruleNode, "fullDescription");
+        assertNonBlankText(ruleNode, "message");
+        assertNonBlankText(ruleNode, "hint");
+        assertNonBlankText(ruleNode, "remediationEffort");
 
         JsonElement tags = ruleNode.get("tags");
         Assert.assertTrue(tags != null && tags.isJsonArray() && tags.getAsJsonArray().size() > 0,
@@ -103,17 +106,19 @@ public class StaticCodeAnalyzerTest {
 
     @Test
     public void testStaticCodeRulesWithAPI() throws IOException {
+        JsonArray rulesArray = new JsonParser().parse(Files.readString(JSON_RULES_FILE_PATH)).getAsJsonArray();
         ByteArrayOutputStream console = new ByteArrayOutputStream();
         PrintStream printStream = new PrintStream(console, true, UTF_8);
         for (IORule rule : IORule.values()) {
             String targetPackageName = "rule" + rule.getId();
             Path targetPackagePath = RESOURCE_PACKAGES_DIRECTORY.resolve(targetPackageName);
+            lockDependencies(targetPackagePath);
             Project project = BuildProject.load(getEnvironmentBuilder(), targetPackagePath);
             TestOptions options = TestOptions.builder(project).setOutputStream(printStream).build();
             TestRunner testRunner = new TestRunner(options);
             testRunner.performScan();
 
-            validateRules(testRunner.getRules());
+            validateRules(testRunner.getRules(), rulesArray);
             validateIssues(rule, testRunner.getIssues());
             validateOutput(console, targetPackageName);
 
@@ -121,10 +126,19 @@ public class StaticCodeAnalyzerTest {
         }
     }
 
-    private void validateRules(List<Rule> rules) {
+    private static void lockDependencies(Path packagePath) throws IOException {
+        Files.deleteIfExists(packagePath.resolve("Dependencies.toml"));
+        Project project = BuildProject.load(getEnvironmentBuilder(), packagePath);
+        project.currentPackage().getResolution();
+        project.save();
+    }
+
+    private void validateRules(List<Rule> rules, JsonArray rulesArray) {
         for (IORule rule : IORule.values()) {
-            Assertions.assertRule(rules, "ballerina/io:" + rule.getId(), rule.getRule().description(),
-                    RuleKind.VULNERABILITY);
+            JsonObject ruleNode = findRuleById(rulesArray, rule.getId());
+            Assert.assertNotNull(ruleNode, "Rule with id " + rule.getId() + " not found in rules.json");
+            String description = ruleNode.get("description").getAsString();
+            Assertions.assertRule(rules, "ballerina/io:" + rule.getId(), description, RuleKind.VULNERABILITY);
         }
     }
 
@@ -133,16 +147,17 @@ public class StaticCodeAnalyzerTest {
         switch (rule) {
             case AVOID_PATH_TRAVERSAL:
                 index = 0;
-                Assert.assertEquals(issues.size(), 2);
+                Assert.assertEquals(issues.size(), 3);
                 Assertions.assertIssue(issues, index++, "ballerina/io:1", "main.bal",
                         23, 23, Source.BUILT_IN);
-                // The path is supplied by name, out of parameter order
-                Assertions.assertIssue(issues, index, "ballerina/io:1", "main.bal",
+                Assertions.assertIssue(issues, index++, "ballerina/io:1", "main.bal",
                         32, 32, Source.BUILT_IN);
+                Assertions.assertIssue(issues, index, "ballerina/io:1", "main.bal",
+                        37, 37, Source.BUILT_IN);
                 break;
             case AVOID_PRINTING_CONFIGURABLE_VARIABLES:
                 index = 0;
-                Assert.assertEquals(issues.size(), 6);
+                Assert.assertEquals(issues.size(), 7);
                 Assertions.assertIssue(issues, index++, "ballerina/io:2", "main.bal",
                         24, 24, Source.BUILT_IN);
                 Assertions.assertIssue(issues, index++, "ballerina/io:2", "main.bal",
@@ -153,8 +168,10 @@ public class StaticCodeAnalyzerTest {
                         51, 51, Source.BUILT_IN);
                 Assertions.assertIssue(issues, index++, "ballerina/io:2", "main.bal",
                         56, 56, Source.BUILT_IN);
-                Assertions.assertIssue(issues, index, "ballerina/io:2", "main.bal",
+                Assertions.assertIssue(issues, index++, "ballerina/io:2", "main.bal",
                         66, 66, Source.BUILT_IN);
+                Assertions.assertIssue(issues, index, "ballerina/io:2", "main.bal",
+                        72, 72, Source.BUILT_IN);
                 break;
             default:
                 Assert.fail("Unhandled rule in validateIssues: " + rule);

@@ -25,6 +25,7 @@ import io.ballerina.compiler.syntax.tree.Node;
 import io.ballerina.compiler.syntax.tree.SyntaxKind;
 import io.ballerina.compiler.syntax.tree.TemplateExpressionNode;
 import io.ballerina.stdlib.io.compiler.staticcodeanalyzer.IoFunctionContext;
+import io.ballerina.stdlib.io.compiler.staticcodeanalyzer.ScanToolCompatibility;
 
 import java.util.Set;
 
@@ -41,6 +42,9 @@ import static io.ballerina.stdlib.io.compiler.staticcodeanalyzer.IORule.AVOID_PR
 public class AvoidPrintingConfigurableVariablesRule implements IoFunctionRule {
 
     private static final Set<String> PRINT_FUNCTIONS = Set.of("print", "println");
+    private static final String MESSAGE = "Configurable variable `%s` is printed to the console.";
+    private static final String HINT =
+            "Print a value that identifies the configuration instead of `%s`, or mask its sensitive parts.";
 
     @Override
     public void analyze(IoFunctionContext context) {
@@ -83,7 +87,8 @@ public class AvoidPrintingConfigurableVariablesRule implements IoFunctionRule {
 
     private void reportIfConfigurable(IoFunctionContext context, ExpressionNode expression) {
         if (context.isConfigurable(expression)) {
-            context.reportIssue(expression.location(), getRuleId());
+            String variable = ScanToolCompatibility.code(expression);
+            context.reportIssue(expression.location(), getRuleId(), MESSAGE, variable, HINT, variable);
         }
     }
 
