@@ -25,6 +25,7 @@ import io.ballerina.compiler.syntax.tree.Node;
 import io.ballerina.compiler.syntax.tree.SyntaxKind;
 import io.ballerina.compiler.syntax.tree.TemplateExpressionNode;
 import io.ballerina.stdlib.io.compiler.staticcodeanalyzer.IoFunctionContext;
+import io.ballerina.stdlib.io.compiler.staticcodeanalyzer.ScanToolCompatibility;
 
 import java.util.Set;
 
@@ -86,7 +87,7 @@ public class AvoidPrintingConfigurableVariablesRule implements IoFunctionRule {
 
     private void reportIfConfigurable(IoFunctionContext context, ExpressionNode expression) {
         if (context.isConfigurable(expression)) {
-            String variable = expression.toSourceCode().trim();
+            String variable = ScanToolCompatibility.code(expression);
             context.reportIssue(expression.location(), getRuleId(), MESSAGE, variable, HINT, variable);
         }
     }

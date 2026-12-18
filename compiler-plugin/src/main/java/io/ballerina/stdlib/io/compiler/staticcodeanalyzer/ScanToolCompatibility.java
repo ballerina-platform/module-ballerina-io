@@ -18,6 +18,7 @@
 
 package io.ballerina.stdlib.io.compiler.staticcodeanalyzer;
 
+import io.ballerina.compiler.syntax.tree.Node;
 import io.ballerina.scan.Reporter;
 
 import java.io.PrintStream;
@@ -57,6 +58,18 @@ public final class ScanToolCompatibility {
         if (!ISSUE_DETAILS_SUPPORTED && WARNED.compareAndSet(false, true)) {
             ERROR_STREAM.println(OUTDATED_SCAN_TOOL_WARNING);
         }
+    }
+
+    /**
+     * Returns the source of a node to quote in a message or a hint, without the whitespace and comments around it.
+     *
+     * @param node the node
+     * @return its source
+     */
+    public static String code(Node node) {
+        String source = node.toSourceCode();
+        int start = node.textRange().startOffset() - node.textRangeWithMinutiae().startOffset();
+        return source.substring(start, start + node.textRange().length());
     }
 
     static boolean isIssueDetailsAvailable(ClassLoader classLoader) {

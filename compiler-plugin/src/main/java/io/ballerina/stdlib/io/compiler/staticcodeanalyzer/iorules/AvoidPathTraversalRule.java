@@ -30,6 +30,7 @@ import io.ballerina.compiler.syntax.tree.StatementNode;
 import io.ballerina.compiler.syntax.tree.SyntaxKind;
 import io.ballerina.compiler.syntax.tree.VariableDeclarationNode;
 import io.ballerina.stdlib.io.compiler.staticcodeanalyzer.IoFunctionContext;
+import io.ballerina.stdlib.io.compiler.staticcodeanalyzer.ScanToolCompatibility;
 
 import static io.ballerina.stdlib.io.compiler.Constants.IO_FUNCTIONS;
 import static io.ballerina.stdlib.io.compiler.staticcodeanalyzer.IORule.AVOID_PATH_TRAVERSAL;
@@ -53,7 +54,7 @@ public class AvoidPathTraversalRule implements IoFunctionRule {
         context.getArgument(PATH_POSITION, PATH_PARAM)
                 .filter(path -> !isSafePath(path))
                 .ifPresent(path -> context.reportIssue(context.getFunctionLocation(), getRuleId(),
-                        MESSAGE, context.getFunctionName(), HINT, path.toSourceCode().trim()));
+                        MESSAGE, context.getFunctionName(), HINT, ScanToolCompatibility.code(path)));
     }
 
     @Override
