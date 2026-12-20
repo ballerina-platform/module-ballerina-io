@@ -37,6 +37,7 @@ import java.io.BufferedInputStream;
 import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
+import java.io.InputStream;
 import java.nio.ByteBuffer;
 import java.nio.channels.Channels;
 import java.nio.channels.ClosedChannelException;
@@ -90,12 +91,41 @@ public class ByteChannelUtils extends AbstractNativeChannel {
             }
             BufferedInputStream bufferedInputStream = getBufferedInputStream(channel);
             if (bufferedInputStream != null) {
-                return ValueCreator.createArrayValue(bufferedInputStream.readAllBytes());
+                return ValueCreator.createReadonlyArrayValue(readRemainingBytes(bufferedInputStream));
             }
             return IOUtils.createError("BufferedInputStream is not initialized");
         } catch (IOException e) {
             return IOUtils.createError(e);
         }
+    }
+
+    static byte[] readRemainingBytes(InputStream inputStream) throws IOException {
+        // For files, available() is the exact remaining size, so the content goes into one array without copies.
+        // It is filled in small reads, as one large read makes Java 21 hold an off-heap buffer as big as the file.
+        int expectedSize = inputStream.available();
+        if (expectedSize <= 0) {
+            return inputStream.readAllBytes();
+        }
+        byte[] content = new byte[expectedSize];
+        int readSize = 0;
+        while (readSize < expectedSize) {
+            int count = inputStream.read(content, readSize,
+                    Math.min(expectedSize - readSize, IOConstants.CHANNEL_BUFFER_SIZE));
+            if (count < 0) {
+                return Arrays.copyOf(content, readSize);
+            }
+            readSize += count;
+        }
+        int nextByte = inputStream.read();
+        if (nextByte < 0) {
+            return content;
+        }
+        byte[] extraContent = inputStream.readAllBytes();
+        int totalSize = Math.addExact(expectedSize, Math.addExact(1, extraContent.length));
+        byte[] allContent = Arrays.copyOf(content, totalSize);
+        allContent[expectedSize] = (byte) nextByte;
+        System.arraycopy(extraContent, 0, allContent, expectedSize + 1, extraContent.length);
+        return allContent;
     }
 
     public static Object readBlock(BObject channel, long blockSize) {

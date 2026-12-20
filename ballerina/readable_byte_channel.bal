@@ -46,8 +46,7 @@ public class ReadableByteChannel {
     #
     # + return - A read-only `byte` array or else an `io:Error`
     public isolated function readAll() returns readonly & byte[]|Error {
-        byte[] readResult = check readAllBytes(self);
-        return <readonly & byte[]>readResult.cloneReadOnly();
+        return readAllBytes(self);
     }
 
     # Returns a block stream that can be used to read all `byte` blocks as a stream.
@@ -98,7 +97,7 @@ isolated function byteReadExtern(ReadableByteChannel byteChannel, int nBytes) re
     'class: "io.ballerina.stdlib.io.nativeimpl.ByteChannelUtils"
 } external;
 
-isolated function readAllBytes(ReadableByteChannel byteChannel) returns byte[]|Error = @java:Method {
+isolated function readAllBytes(ReadableByteChannel byteChannel) returns readonly & byte[]|Error = @java:Method {
     name: "readAll",
     'class: "io.ballerina.stdlib.io.nativeimpl.ByteChannelUtils"
 } external;

@@ -433,6 +433,83 @@ isolated function testByteChannelReadAllAfterClose() returns Error? {
 }
 
 @test:Config {}
+isolated function testFileReadBytesReturnsReadOnlyContent() returns Error? {
+    string filePath = TEMP_DIR + "readAllFile1.txt";
+    byte[] content = createTestBytes(20000);
+    check fileWriteBytes(filePath, content);
+
+    readonly & byte[] result = check fileReadBytes(filePath);
+    test:assertEquals(result, content);
+    any resultValue = result;
+    test:assertTrue(resultValue is readonly);
+    error? updateResult = trap updateFirstByte(result);
+    test:assertTrue(updateResult is error);
+}
+
+@test:Config {}
+isolated function testFileReadBytesOfEmptyFile() returns Error? {
+    string filePath = TEMP_DIR + "readAllFile2.txt";
+    check fileWriteBytes(filePath, []);
+    readonly & byte[] result = check fileReadBytes(filePath);
+    test:assertEquals(result.length(), 0);
+}
+
+@test:Config {}
+isolated function testReadAllAfterPartialRead() returns Error? {
+    string filePath = TEMP_DIR + "readAllFile3.txt";
+    byte[] content = createTestBytes(20000);
+    check fileWriteBytes(filePath, content);
+
+    ReadableByteChannel byteChannel = check openReadableFile(filePath);
+    byte[] firstPart = check byteChannel.read(100);
+    readonly & byte[] rest = check byteChannel.readAll();
+    check byteChannel.close();
+    test:assertEquals(firstPart, content.slice(0, firstPart.length()));
+    test:assertEquals(rest, content.slice(firstPart.length()));
+}
+
+@test:Config {}
+isolated function testReadAllAfterPartialBlockStream() returns Error? {
+    string filePath = TEMP_DIR + "readAllFile4.txt";
+    byte[] content = createTestBytes(20000);
+    check fileWriteBytes(filePath, content);
+
+    ReadableByteChannel byteChannel = check openReadableFile(filePath);
+    stream<Block, Error?> blockStream = check byteChannel.blockStream(10);
+    record {|Block value;|}? firstBlock = check blockStream.next();
+    readonly & byte[] rest = check byteChannel.readAll();
+    check byteChannel.close();
+    if firstBlock is () {
+        test:assertFail(msg = "Expected a block but found the end of the stream");
+    }
+    test:assertEquals(firstBlock.value, content.slice(0, 10));
+    test:assertEquals(rest, content.slice(10));
+}
+
+@test:Config {}
+isolated function testReadAllFromInMemoryChannel() returns Error? {
+    byte[] content = createTestBytes(20000);
+    ReadableByteChannel byteChannel = check createReadableChannel(content);
+    readonly & byte[] result = check byteChannel.readAll();
+    check byteChannel.close();
+    test:assertEquals(result, content);
+    any resultValue = result;
+    test:assertTrue(resultValue is readonly);
+}
+
+isolated function createTestBytes(int size) returns byte[] {
+    byte[] content = [];
+    foreach int i in 0 ..< size {
+        content.push(<byte>(i % 256));
+    }
+    return content;
+}
+
+isolated function updateFirstByte(byte[] content) {
+    content[0] = 1;
+}
+
+@test:Config {}
 isolated function testByteChannelBase64EncodeAfterClose() returns error? {
     string filePath = TEST_RESOURCE_PATH + "stringResourceFile1.txt";
     ReadableByteChannel readableByteChannel = check openReadableFile(filePath);
